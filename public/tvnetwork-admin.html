@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Network Admin – Listings Management</title>
+    <style>
+        :root {
+            --bg-primary: #040b1a;
+            --bg-surface: rgba(15, 23, 42, 0.72);
+            --bg-elevated: rgba(30, 41, 59, 0.82);
+            --bg-hover: rgba(148, 163, 184, 0.18);
+            --border: rgba(148, 163, 184, 0.16);
+            --border-strong: rgba(255, 255, 255, 0.18);
+            --text-primary: rgba(248, 250, 252, 0.96);
+            --text-secondary: rgba(226, 232, 240, 0.68);
+            --text-tertiary: rgba(148, 163, 184, 0.5);
+            --accent-primary: #60a5fa;
+            --accent-secondary: #a855f7;
+            --accent-success: #22c55e;
+            --accent-warning: #f59e0b;
+            --accent-danger: #f87171;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.45);
+            --shadow-sm: 0 10px 30px rgba(15, 23, 42, 0.35);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(120% 120% at 0% 0%, rgba(100, 116, 255, 0.12) 0%, transparent 60%),
+                radial-gradient(120% 120% at 100% 0%, rgba(236, 72, 153, 0.12) 0%, transparent 60%),
+                linear-gradient(180deg, #020617 0%, #020617 55%, #0f172a 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            padding: 32px 28px;
+            gap: 32px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.9), rgba(168, 85, 247, 0.9));
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .nav-section {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .nav-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-tertiary);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .slot-control {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .slot-control:hover {
+            border-color: rgba(96, 165, 250, 0.35);
+            background: rgba(15, 23, 42, 0.45);
+        }
+
+        .slot-label {
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+        }
+
+        .slot-select {
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            background: rgba(15, 23, 42, 0.55);
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        .slot-select:focus {
+            outline: none;
+            border-color: rgba(96, 165, 250, 0.5);
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+        }
+
+        .nav-item.active,
+        .nav-item:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(96, 165, 250, 0.5);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid rgba(148, 163, 184, 0.12);
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .main {
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.4);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+            border-color: var(--border-strong);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.85), rgba(168, 85, 247, 0.85));
+            border: none;
+            color: white;
+        }
+
+        .filter-bar {
+            display: grid;
+            grid-template-columns: 1fr repeat(3, minmax(140px, 180px));
+            gap: 16px;
+            padding: 22px;
+            border-radius: var(--radius-lg);
+        }
+
+        .input,
+        .select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.35);
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input:focus,
+        .select:focus {
+            outline: none;
+            border-color: rgba(96, 165, 250, 0.6);
+            box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.12);
+        }
+
+        .section {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .section-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: rgba(96, 165, 250, 0.14);
+            color: rgba(96, 165, 250, 0.9);
+        }
+
+        .carousel {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(260px, 1fr);
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .carousel::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .carousel::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 999px;
+        }
+
+        .listing-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 320px;
+            scroll-snap-align: start;
+            transition: border 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .listing-card.selected-slot {
+            border: 1px solid rgba(96, 165, 250, 0.6);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .listing-media {
+            position: relative;
+            height: 160px;
+            overflow: hidden;
+        }
+
+        .listing-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .listing-card:hover .listing-media img {
+            transform: scale(1.06);
+        }
+
+        .media-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(15, 23, 42, 0.9) 100%);
+        }
+
+        .badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: rgba(15, 23, 42, 0.7);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .badge-live {
+            color: rgba(34, 197, 94, 0.92);
+            border-color: rgba(34, 197, 94, 0.35);
+        }
+
+        .badge-draft {
+            color: rgba(245, 158, 11, 0.92);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+
+        .badge-review {
+            color: rgba(96, 165, 250, 0.92);
+            border-color: rgba(96, 165, 250, 0.35);
+        }
+
+        .listing-body {
+            flex: 1;
+            padding: 20px 22px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .listing-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .listing-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        .stat-value {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .manager-actions {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .manager-actions button {
+            border: none;
+            background: rgba(96, 165, 250, 0.16);
+            color: rgba(96, 165, 250, 0.95);
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .manager-actions button:hover {
+            background: rgba(96, 165, 250, 0.28);
+        }
+
+        .switch {
+            position: relative;
+            width: 42px;
+            height: 22px;
+            background: rgba(148, 163, 184, 0.25);
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: white;
+            transition: transform 0.2s ease;
+        }
+
+        .switch[data-active="true"] {
+            background: rgba(34, 197, 94, 0.35);
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+
+        .switch[data-active="true"]::after {
+            transform: translateX(20px);
+        }
+
+        .table-wrapper {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(15, 23, 42, 0.66);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 12px;
+        }
+
+        th,
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            text-align: left;
+        }
+
+        tbody tr:hover {
+            background: rgba(96, 165, 250, 0.08);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .status-live {
+            background: rgba(34, 197, 94, 0.9);
+        }
+
+        .status-review {
+            background: rgba(96, 165, 250, 0.9);
+        }
+
+        .status-draft {
+            background: rgba(248, 113, 113, 0.9);
+        }
+
+        .empty-state {
+            padding: 80px 40px;
+            text-align: center;
+            border-radius: var(--radius-lg);
+            border: 1px dashed rgba(148, 163, 184, 0.25);
+            color: var(--text-secondary);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .table-actions button {
+            border: none;
+            background: rgba(96, 165, 250, 0.14);
+            color: rgba(148, 163, 184, 0.9);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .table-actions button:hover {
+            background: rgba(96, 165, 250, 0.24);
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 1100px) {
+            .layout {
+                grid-template-columns: 80px 1fr;
+            }
+
+            .sidebar {
+                padding: 28px 18px;
+                gap: 20px;
+            }
+
+            .nav-label,
+            .brand-name,
+            .sidebar-footer {
+                display: none;
+            }
+
+            .nav-item span {
+                display: none;
+            }
+
+            .filter-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                height: auto;
+                flex-direction: row;
+                overflow-x: auto;
+                border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            }
+
+            .main {
+                padding: 24px;
+            }
+
+            .carousel {
+                grid-auto-columns: minmax(220px, 1fr);
+            }
+        }
+    </style>
+    <script src="/assets/js/tvnetwork-admin.js" defer></script>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="5" width="20" height="12" rx="2" fill="url(#g)" />
+                        <path d="M8 20h8" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="g" x1="0" x2="1">
+                                <stop offset="0" stop-color="#60A5FA" />
+                                <stop offset="1" stop-color="#A855F7" />
+                            </linearGradient>
+                        </defs>
+                    </svg></div>
+                <span class="brand-name">TV Network Admin</span>
+            </div>
+
+            <nav class="nav-section">
+                <span class="nav-label">Navigation</span>
+                <a class="nav-item active" href="#">
+                    <div class="nav-indicator"></div>
+                    <span>Listings</span>
+                </a>
+                <a class="nav-item" href="#">
+                    <div class="nav-indicator nav-indicator-accent-1"></div>
+                    <span>Collections</span>
+                </a>
+                <a class="nav-item" href="#">
+                    <div class="nav-indicator nav-indicator-accent-2"></div>
+                    <span>Members</span>
+                </a>
+                <a class="nav-item" href="#">
+                    <div class="nav-indicator nav-indicator-accent-3"></div>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+
+            <nav class="nav-section">
+                <span class="nav-label">Publishing</span>
+                <a class="nav-item" href="#">
+                    <div class="nav-indicator nav-indicator-accent-4"></div>
+                    <span>Review Queue</span>
+                </a>
+                <a class="nav-item" href="#">
+                    <div class="nav-indicator nav-indicator-accent-5"></div>
+                    <span>Drafts</span>
+                </a>
+                <a class="nav-item" href="#">
+                    <div class="nav-indicator nav-indicator-accent-2"></div>
+                    <span>Scheduled</span>
+                </a>
+            </nav>
+
+            <div class="nav-section">
+                <span class="nav-label">TV Display Slots</span>
+                <label class="slot-control">
+                    <span class="slot-label">Featured Spotlight</span>
+                    <select class="slot-select" data-slot="featured"></select>
+                </label>
+                <label class="slot-control">
+                    <span class="slot-label">Recommended Rail</span>
+                    <select class="slot-select" data-slot="recommended"></select>
+                </label>
+                <label class="slot-control">
+                    <span class="slot-label">Latest Uploads Rail</span>
+                    <select class="slot-select" data-slot="latest"></select>
+                </label>
+            </div>
+
+            <div class="sidebar-footer">
+                Powered by TV Network Platform<br>
+                Updated 3 mins ago<br>
+                <a href="starter-example.html"
+                    style="color: var(--accent-primary); text-decoration: none; margin-top: 8px; display: inline-block; font-weight: 500;">←
+                    Back to Starter</a>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="toolbar">
+                <div>
+                    <h1 class="page-title">Listings Management</h1>
+                    <p class="page-subtitle">Monitor featured rotations, manage availability, and review new
+                        submissions.</p>
+                </div>
+                <div class="actions">
+                    <button class="btn" type="button" id="refreshBtn" title="Refresh">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11 3v2a7 7 0 1 0 7 7h3z"></path>
+                        </svg>
+                        Refresh
+                    </button>
+                    <button class="btn" type="button" id="bulkBtn" title="Bulk Actions">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                            <path d="M3 7h18v10H3z" />
+                        </svg>
+                        Bulk Actions
+                    </button>
+                    <button class="btn" type="button" id="set-token-btn" title="Set API Token">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 2a4 4 0 00-4 4v2H6v2h2v2a4 4 0 004 4h0a4 4 0 004-4v-2h2V8h-2V6a4 4 0 00-4-4zM8 10V6a4 4 0 018 0v4" />
+                        </svg>
+                        Set API Token
+                    </button>
+                    <button class="btn btn-primary" type="button">＋ Add Listing</button>
+                </div>
+            </header>
+
+            <section class="glass-panel filter-bar">
+                <input class="input" type="search" id="searchInput" placeholder="Search listings, agents, or MLS ID">
+                <select class="select" id="statusFilter" title="Filter by status">
+                    <option value="all">Status: All</option>
+                    <option value="live">Live</option>
+                    <option value="review">In Review</option>
+                    <option value="draft">Draft</option>
+                </select>
+                <select class="select" id="regionFilter" title="Filter by region">
+                    <option value="all">Region: All</option>
+                    <option value="west">West</option>
+                    <option value="midwest">Midwest</option>
+                    <option value="south">South</option>
+                    <option value="northeast">Northeast</option>
+                </select>
+                <select class="select" id="sortFilter" title="Sort listings">
+                    <option value="recent">Sort: Recently updated</option>
+                    <option value="views">Most viewed</option>
+                    <option value="agent">Agent name</option>
+                    <option value="price">Price high → low</option>
+                </select>
+            </section>
+
+            <section class="section">
+                <div class="section-heading">
+                    <h2 class="section-title">Featured Spotlight</h2>
+                    <div class="section-controls">
+                        <span class="pill">Homepage Hero</span>
+                        <button class="btn btn-small" type="button">View All</button>
+                    </div>
+                </div>
+                <div class="carousel" id="featuredCarousel"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-heading">
+                    <h2 class="section-title">Recommended</h2>
+                    <div class="section-controls">
+                        <span class="pill pill-ghost-purple">Editor Picks</span>
+                        <button class="btn btn-small" type="button">Manage Slots</button>
+                    </div>
+                </div>
+                <div class="carousel" id="recommendedCarousel"></div>
+            </section>
+
+            <section class="section">
+                <div class="section-heading">
+                    <h2 class="section-title">Latest Uploads</h2>
+                    <div class="section-controls">
+                        <span class="pill pill-ghost-green">Needs Review</span>
+                        <button class="btn btn-small" type="button">Approve All</button>
+                    </div>
+                </div>
+                <div class="carousel" id="latestCarousel"></div>
+            </section>
+
+            <section class="section glass-panel table-wrapper">
+                <div class="section-heading section-heading-padding">
+                    <h2 class="section-title">Pipeline Overview</h2>
+                    <div class="section-controls">
+                        <button class="btn btn-small" type="button">Export CSV</button>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Listing</th>
+                            <th>Agent</th>
+                            <th>Region</th>
+                            <th>Status</th>
+                            <th>Updated</th>
+                            <th>Views (7d)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+                <div class="empty-state" id="emptyState" hidden>
+                    No listings match your filters. Adjust filters or reset search.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const listingData = {
+            featured: [
+                {
+                    title: "Bayfront Luxe Residence",
+                    subtitle: "San Diego · $2.3M",
+                    status: "live",
+                    agent: "Harper Realty Team",
+                    image: "https://images.unsplash.com/photo-1505691723518-36a5ac3be353?auto=format&fit=crop&w=900&q=80",
+                    views: "12.4K",
+                    inquiries: 38,
+                    updated: "2h ago",
+                    autoplay: true
+                },
+                {
+                    title: "Skyline Penthouse",
+                    subtitle: "Seattle · $3.1M",
+                    status: "live",
+                    agent: "Elevation Partners",
+                    image: "https://images.unsplash.com/photo-1512914890250-353c97c9e7c5?auto=format&fit=crop&w=900&q=80",
+                    views: "9.8K",
+                    inquiries: 17,
+                    updated: "6h ago",
+                    autoplay: false
+                },
+                {
+                    title: "Sonoma Vineyard Estate",
+                    subtitle: "Napa Valley · $4.0M",
+                    status: "review",
+                    agent: "Agave Estates",
+                    image: "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80",
+                    views: "7.2K",
+                    inquiries: 11,
+                    updated: "Yesterday",
+                    autoplay: true
+                }
+            ],
+            recommended: [
+                {
+                    title: "Desert Sky Villa",
+                    subtitle: "Scottsdale · $1.8M",
+                    status: "live",
+                    agent: "Mesa Luxury Group",
+                    image: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=80",
+                    views: "5.9K",
+                    inquiries: 14,
+                    updated: "3h ago",
+                    autoplay: false
+                },
+                {
+                    title: "Cliffside Retreat",
+                    subtitle: "Big Sur · $2.7M",
+                    status: "review",
+                    agent: "Pacific Horizon",
+                    image: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80",
+                    views: "4.1K",
+                    inquiries: 9,
+                    updated: "5h ago",
+                    autoplay: false
+                },
+                {
+                    title: "Downtown Loft",
+                    subtitle: "Denver · $850K",
+                    status: "draft",
+                    agent: "UrbanNest",
+                    image: "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=900&q=80",
+                    views: "2.5K",
+                    inquiries: 6,
+                    updated: "2d ago",
+                    autoplay: false
+                }
+            ],
+            latest: [
+                {
+                    title: "Lakeview Cabin",
+                    subtitle: "Coeur d'Alene · $640K",
+                    status: "review",
+                    agent: "Timberline Realty",
+                    image: "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80",
+                    views: "1.9K",
+                    inquiries: 4,
+                    updated: "45m ago",
+                    autoplay: false
+                },
+                {
+                    title: "Savannah Historic Home",
+                    subtitle: "Savannah · $1.1M",
+                    status: "live",
+                    agent: "Magnolia & Co.",
+                    image: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=900&q=80",
+                    views: "3.2K",
+                    inquiries: 8,
+                    updated: "1h ago",
+                    autoplay: true
+                },
+                {
+                    title: "Hudson River Brownstone",
+                    subtitle: "NYC · $5.4M",
+                    status: "draft",
+                    agent: "Fifth Avenue Group",
+                    image: "https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=900&q=80",
+                    views: "1.1K",
+                    inquiries: 2,
+                    updated: "3h ago",
+                    autoplay: false
+                }
+            ]
+        };
+
+        const tableListings = [
+            {
+                title: "Bayfront Luxe Residence",
+                mls: "MLS #4098221",
+                agent: "Harper Realty Team",
+                region: "west",
+                status: "live",
+                updatedTimestamp: Date.now() - 2 * 60 * 60 * 1000,
+                updatedLabel: "2 hours ago",
+                views: 12400,
+                price: 2300000
+            },
+            {
+                title: "Skyline Penthouse",
+                mls: "MLS #5081144",
+                agent: "Elevation Partners",
+                region: "west",
+                status: "live",
+                updatedTimestamp: Date.now() - 6 * 60 * 60 * 1000,
+                updatedLabel: "6 hours ago",
+                views: 9800,
+                price: 3100000
+            },
+            {
+                title: "Sonoma Vineyard Estate",
+                mls: "MLS #7215542",
+                agent: "Agave Estates",
+                region: "west",
+                status: "review",
+                updatedTimestamp: Date.now() - 26 * 60 * 60 * 1000,
+                updatedLabel: "1 day ago",
+                views: 7200,
+                price: 4000000
+            },
+            {
+                title: "Desert Sky Villa",
+                mls: "MLS #6128300",
+                agent: "Mesa Luxury Group",
+                region: "west",
+                status: "live",
+                updatedTimestamp: Date.now() - 3 * 60 * 60 * 1000,
+                updatedLabel: "3 hours ago",
+                views: 5900,
+                price: 1800000
+            },
+            {
+                title: "Cliffside Retreat",
+                mls: "MLS #9182219",
+                agent: "Pacific Horizon",
+                region: "west",
+                status: "review",
+                updatedTimestamp: Date.now() - 5 * 60 * 60 * 1000,
+                updatedLabel: "5 hours ago",
+                views: 4100,
+                price: 2700000
+            },
+            {
+                title: "Downtown Loft",
+                mls: "MLS #3021148",
+                agent: "UrbanNest",
+                region: "midwest",
+                status: "draft",
+                updatedTimestamp: Date.now() - 2 * 24 * 60 * 60 * 1000,
+                updatedLabel: "2 days ago",
+                views: 2500,
+                price: 850000
+            },
+            {
+                title: "Lakeview Cabin",
+                mls: "MLS #1120345",
+                agent: "Timberline Realty",
+                region: "midwest",
+                status: "review",
+                updatedTimestamp: Date.now() - 45 * 60 * 1000,
+                updatedLabel: "45 minutes ago",
+                views: 1900,
+                price: 640000
+            },
+            {
+                title: "Savannah Historic Home",
+                mls: "MLS #6678302",
+                agent: "Magnolia & Co.",
+                region: "south",
+                status: "live",
+                updatedTimestamp: Date.now() - 60 * 60 * 1000,
+                updatedLabel: "1 hour ago",
+                views: 3200,
+                price: 1100000
+            },
+            {
+                title: "Hudson River Brownstone",
+                mls: "MLS #9011450",
+                agent: "Fifth Avenue Group",
+                region: "northeast",
+                status: "draft",
+                updatedTimestamp: Date.now() - 3 * 60 * 60 * 1000,
+                updatedLabel: "3 hours ago",
+                views: 1100,
+                price: 5400000
+            }
+        ];
+
+        // createListingCard provided by external script
+
+        // populateCarousel provided by external script
+
+        populateCarousel('featuredCarousel', listingData.featured);
+        populateCarousel('recommendedCarousel', listingData.recommended);
+        populateCarousel('latestCarousel', listingData.latest);
+
+        const searchInput = document.getElementById('searchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const regionFilter = document.getElementById('regionFilter');
+        const sortFilter = document.getElementById('sortFilter');
+        const tableBody = document.getElementById('tableBody');
+        const emptyState = document.getElementById('emptyState');
+
+        function formatViews(number) {
+            if (number >= 1000) {
+                return `${(number / 1000).toFixed(1)}K`;
+            }
+            return number.toString();
+        }
+
+        function matchesFilters(listing) {
+            const query = searchInput.value.trim().toLowerCase();
+            const status = statusFilter.value;
+            const region = regionFilter.value;
+
+            const matchesQuery = !query || [listing.title, listing.agent, listing.mls].some((value) => value.toLowerCase().includes(query));
+            const matchesStatus = status === 'all' || listing.status === status;
+            const matchesRegion = region === 'all' || listing.region === region;
+
+            return matchesQuery && matchesStatus && matchesRegion;
+        }
+
+        function getSortedListings(listings) {
+            const sortBy = sortFilter.value;
+            const sorted = [...listings];
+            switch (sortBy) {
+                case 'views':
+                    sorted.sort((a, b) => b.views - a.views);
+                    break;
+                case 'agent':
+                    sorted.sort((a, b) => a.agent.localeCompare(b.agent));
+                    break;
+                case 'price':
+                    sorted.sort((a, b) => b.price - a.price);
+                    break;
+                case 'recent':
+                default:
+                    sorted.sort((a, b) => b.updatedTimestamp - a.updatedTimestamp);
+            }
+            return sorted;
+        }
+
+        // renderTable and table control initialization provided by external script
+        if (window.initTableControls) { window.initTableControls(); }
+        document.getElementById('refreshBtn')?.addEventListener('click', () => {
+            if (window.populateCarousel) {
+                window.populateCarousel('featuredCarousel', listingData.featured);
+                window.populateCarousel('recommendedCarousel', listingData.recommended);
+                window.populateCarousel('latestCarousel', listingData.latest);
+            }
+            if (window.initTableControls) { window.initTableControls(); }
+        });
+        document.getElementById('bulkBtn')?.addEventListener('click', () => { alert('Bulk actions coming soon'); });
+
+        // Minimal auth check: prefer cookie-based session via /api/auth/me, fallback to localStorage token in dev
+        const setTokenBtn = document.getElementById('set-token-btn');
+        let serverConfig = {};
+
+        function isDevHost() {
+            return location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '::1';
+        }
+
+        async function getServerConfig() {
+            try {
+                const r = await fetch('/api/config');
+                if (!r.ok) return {};
+                return await r.json();
+            } catch (e) { return {}; }
+        }
+
+        async function handleSupabaseRedirectExchange(cfg = {}) {
+            if (!cfg || !cfg.useSupabaseAuth) return;
+            try {
+                const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm');
+                const supabase = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+                const { data, error } = await supabase.auth.getSessionFromUrl();
+                if (error || !data) return;
+                const accessToken = data.session?.access_token;
+                if (accessToken) {
+                    await fetch('/api/auth/supabase-exchange', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accessToken }) });
+                    await checkAuthToken();
+                }
+            } catch (err) {
+                console.warn('Supabase exchange on redirect failed', err);
+            }
+        }
+
+        function getAuthHeaders(tokenOverride = '') {
+            if (tokenOverride) return { 'Authorization': 'Bearer ' + tokenOverride };
+            // prefer cookie-based sessions
+            if (serverConfig && serverConfig.useRefreshCookie) return undefined;
+            if (isDevHost()) {
+                const tok = localStorage.getItem('sas_token') || localStorage.getItem('jwt');
+                if (tok) return { 'Authorization': 'Bearer ' + tok };
+            }
+            return undefined;
+        }
+
+        function getTokenLocal() {
+            return localStorage.getItem('sas_token') || localStorage.getItem('jwt') || null;
+        }
+
+        async function checkAuthToken() {
+            // prefer cookie-based session, else local token
+            const headers = getAuthHeaders();
+            try {
+                const opts = headers ? { headers } : { credentials: 'include' };
+                const res = await fetch('/api/auth/me', opts);
+                if (!res.ok) throw new Error('Unauthorized');
+                const data = await res.json();
+                if (!data.user || (data.user.role !== 'admin' && data.user.role !== 'agent')) throw new Error('Forbidden');
+                document.querySelectorAll('.btn').forEach(b => { if (!b.id || b.id !== 'set-token-btn') b.disabled = false; });
+                return true;
+            } catch (e) {
+                console.warn('Auth check failed', e);
+                document.querySelectorAll('.btn').forEach(b => { if (!b.id || b.id !== 'set-token-btn') b.disabled = true; });
+                return false;
+            }
+        }
+
+        if (setTokenBtn) {
+            setTokenBtn.addEventListener('click', async () => {
+                serverConfig = await getServerConfig();
+                if (serverConfig.useSupabaseAuth) {
+                    const choice = prompt('Supabase is enabled. Enter access token, or type "oauth" to open OAuth flow (will redirect):');
+                    if (!choice) return;
+                    if (choice === 'oauth') {
+                        try {
+                            const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm');
+                            const supabase = createClient(serverConfig.supabaseUrl, serverConfig.supabaseAnonKey);
+                            await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } });
+                        } catch (err) {
+                            console.warn('OAuth login failed', err);
+                            alert('OAuth login failed');
+                        }
+                        return;
+                    }
+                    // treat as access token: exchange on server
+                    try {
+                        const res = await fetch('/api/auth/supabase-exchange', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accessToken: choice }) });
+                        if (!res.ok) throw new Error('Exchange failed');
+                        if (serverConfig.useRefreshCookie) {
+                            await checkAuthToken();
+                        } else {
+                            if (!isDevHost()) {
+                                alert('Local token storage is disabled outside development environments. Please use OAuth or cookie-based auth.');
+                                return;
+                            }
+                            localStorage.setItem('sas_token', choice);
+                            await checkAuthToken();
+                        }
+                        alert('Supabase token exchanged and admin session established');
+                    } catch (err) {
+                        console.warn('Exchange failed', err);
+                        alert('Supabase exchange failed');
+                    }
+                } else {
+                    const current = getTokenLocal() || '';
+                    const token = prompt('Paste your API token (JWT) for admin calls:', current);
+                    if (token) {
+                        localStorage.setItem('sas_token', token);
+                        await checkAuthToken();
+                    }
+                }
+            });
+        }
+
+        // Fetch server config and attempt to exchange Supabase 3rd party redirect, then check session
+        (async () => {
+            serverConfig = await getServerConfig();
+            await handleSupabaseRedirectExchange(serverConfig);
+            await checkAuthToken();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+/* Shared stylesheet for SAS site */
+:root {
+  --sas-base-bg: #0a0a0a;
+  --sas-ink: #ffffff;
+  --sas-muted: rgba(255, 255, 255, 0.7);
+  --sas-highlight: linear-gradient(140deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  --sas-apple-gradient: linear-gradient(130deg, #667eea 0%, #764ba2 45%, #f093fb 85%);
+  --sas-purple-gradient: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  color: var(--sas-ink);
+  background: var(--sas-base-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Animated gradient background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--sas-purple-gradient);
+  background-size: 300% 300%;
+  animation: gradientShift 15s ease infinite;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.4;
+  animation: float 20s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+}
+.orb1 { width: 300px; height: 300px; background: linear-gradient(135deg, #667eea, #764ba2); top: -150px; left: -150px; }
+.orb2 { width: 400px; height: 400px; background: linear-gradient(135deg, #f093fb, #f5576c); bottom: -200px; right: -200px; }
+.orb3 { width: 250px; height: 250px; background: linear-gradient(135deg, #4facfe, #00f2fe); top: 20%; right: 10%; }
+@keyframes float {
+  0%,100% { transform: translate(0,0) scale(1); }
+  25% { transform: translate(100px,-100px) scale(1.1); }
+  50% { transform: translate(-100px,100px) scale(0.9); }
+  75% { transform: translate(50px,50px) scale(1.05); }
+}
+
+/* Glass surface */
+.glass-surface {
+  background: rgba(255,255,255,0.08);
+  border-radius: 2rem;
+  padding: clamp(2.25rem,4vw,3rem);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 28px 70px rgba(0,0,0,0.3);
+  backdrop-filter: blur(20px);
+}
+.glass-surface.alt { background: rgba(255,255,255,0.12); }
+
+/* Focus outline for accessibility */
+:focus { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .orb,
+  .orb1,
+  .orb2,
+  .orb3 {
+    animation: none;
+  }
+}

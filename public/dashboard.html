@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAS Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        :root {
+            --sas-base-bg: #0a0a0a;
+            --sas-ink: #ffffff;
+            --sas-muted: rgba(255, 255, 255, 0.7);
+            --sas-highlight: linear-gradient(140deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --sas-purple-gradient: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--sas-ink);
+            background: var(--sas-base-bg);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--sas-purple-gradient);
+            background-size: 300% 300%;
+            animation: gradientShift 15s ease infinite;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb1 { width: 300px; height: 300px; background: linear-gradient(135deg, #667eea, #764ba2); top: -150px; left: -150px; animation-delay: 0s; }
+        .orb2 { width: 400px; height: 400px; background: linear-gradient(135deg, #f093fb, #f5576c); bottom: -200px; right: -200px; animation-delay: 5s; }
+        .orb3 { width: 250px; height: 250px; background: linear-gradient(135deg, #4facfe, #00f2fe); top: 20%; right: 10%; animation-delay: 10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(100px, -100px) scale(1.1); }
+            50% { transform: translate(-100px, 100px) scale(0.9); }
+            75% { transform: translate(50px, 50px) scale(1.05); }
+        }
+
+        .page-shell { position: relative; z-index: 1; padding: 2rem 1rem; min-height: 100vh; }
+
+        .app-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem auto;
+            max-width: 1100px;
+            gap: 1rem;
+            position: sticky;
+            top: 1rem;
+            z-index: 5;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+        }
+
+        .app-nav h1 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            font-weight: 700;
+            background: var(--sas-highlight);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .app-nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .app-nav-buttons a {
+            padding: 0.65rem 1.4rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .app-nav-buttons a:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .glass-surface {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--sas-highlight);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label { color: var(--sas-muted); font-size: 0.875rem; margin-top: 0.5rem; }
+
+        .activity-feed {
+            margin-top: 2rem;
+        }
+
+        .activity-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-left: 3px solid #667eea;
+            margin-bottom: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .activity-time { color: var(--sas-muted); font-size: 0.875rem; }
+
+        .activity-text { color: var(--sas-ink); margin-top: 0.5rem; }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--sas-ink);
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3); }
+
+        .footer { text-align: center; padding: 2rem; color: rgba(255, 255, 255, 0.5); font-size: 0.875rem; }
+    </style>
+</head>
+<body>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="page-shell">
+        <nav class="app-nav">
+            <h1>Agent Dashboard</h1>
+            <div class="app-nav-buttons">
+                <a href="home.html">← Home</a>
+                <a href="index.html">Application</a>
+                <a href="tvnetwork.html">TV Network</a>
+            </div>
+        </nav>
+
+        <main>
+            <div class="glass-surface">
+                <h1>📊 Agent Dashboard</h1>
+                <p style="color: var(--sas-muted);">Welcome! Monitor your performance and leads.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalLeads">0</div>
+                        <div class="stat-label">Total Leads</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="activeLeads">0</div>
+                        <div class="stat-label">Active Prospects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="conversions">0</div>
+                        <div class="stat-label">Conversions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="revenue">$0</div>
+                        <div class="stat-label">Revenue Generated</div>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 3rem; font-size: 1.5rem;">Recent Activity</h2>
+                <div class="activity-feed" id="activityFeed">
+                    <div class="activity-item">
+                        <div class="activity-time">2 hours ago</div>
+                        <div class="activity-text">✅ New lead registered from your area</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-time">5 hours ago</div>
+                        <div class="activity-text">📺 You were featured on Senior Lifestyle TV</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-time">1 day ago</div>
+                        <div class="activity-text">🎯 Lead conversion completed</div>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 3rem; font-size: 1.5rem;">Quick Actions</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                    <a href="index.html" class="btn" style="text-align: center; text-decoration: none;">→ View Application</a>
+                    <a href="tvnetwork.html" class="btn" style="text-align: center; text-decoration: none;">→ Learn About TV</a>
+                    <button class="btn" onclick="alert('Feature coming soon')">📧 Contact Support</button>
+                </div>
+            </div>
+
+            <div class="glass-surface" style="margin-top: 2rem;">
+                <h2 style="font-size: 1.5rem;">Market Information</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">87%</div>
+                        <div class="stat-label">Market Penetration</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4.8⭐</div>
+                        <div class="stat-label">Agent Rating</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Families Served</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Senior Agent Success. Agent Dashboard.</p>
+    </div>
+
+    <script>
+        // Simulated data updates (replace with API calls)
+        document.getElementById('totalLeads').textContent = Math.floor(Math.random() * 50) + 20;
+        document.getElementById('activeLeads').textContent = Math.floor(Math.random() * 15) + 5;
+        document.getElementById('conversions').textContent = Math.floor(Math.random() * 10) + 2;
+        document.getElementById('revenue').textContent = '$' + (Math.floor(Math.random() * 50000) + 10000).toLocaleString();
+    </script>
+</body>
+</html>

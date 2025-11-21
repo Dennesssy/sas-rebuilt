@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(vercel check:*)",
+      "WebSearch",
+      "Bash(gh repo create --help:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

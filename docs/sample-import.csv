@@ -1,0 +1,6 @@
+email,firstName,lastName,phone,company,role,licenseType,status
+john.doe@senioragents.com,John,Doe,555-0101,Senior Care Realty,agent,premium,active
+jane.smith@senioragents.com,Jane,Smith,555-0102,Golden Years Properties,agent,basic,active
+mike.johnson@senioragents.com,Mike,Johnson,555-0103,Retirement Living Group,agent,premium,active
+sarah.williams@senioragents.com,Sarah,Williams,555-0104,Senior Housing Solutions,agent,basic,active
+david.brown@senioragents.com,David,Brown,555-0105,Assisted Living Advisors,agent,premium,active

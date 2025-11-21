@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Agent Success Program - One Page</title>
+    <meta name="description" content="A comprehensive one-page guide to the Senior Agent Success Program">
+    <meta name="theme-color" content="#6f9acb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        :root {
+            --sas-base-bg: #0a0a0a;
+            --sas-ink: #ffffff;
+            --sas-muted: rgba(255, 255, 255, 0.7);
+            --sas-highlight: linear-gradient(140deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --sas-apple-gradient: linear-gradient(130deg, #667eea 0%, #764ba2 45%, #f093fb 85%);
+            --sas-purple-gradient: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--sas-ink);
+            background: var(--sas-base-bg);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Gradient Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--sas-purple-gradient);
+            background-size: 300% 300%;
+            animation: gradientShift 15s ease infinite;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .orb1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            top: -150px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .orb2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            bottom: -200px;
+            right: -200px;
+            animation-delay: 5s;
+        }
+
+        .orb3 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            top: 20%;
+            right: 10%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(100px, -100px) scale(1.1); }
+            50% { transform: translate(-100px, 100px) scale(0.9); }
+            75% { transform: translate(50px, 50px) scale(1.05); }
+        }
+
+        .page-shell {
+            position: relative;
+            z-index: 1;
+            padding-bottom: 4rem;
+        }
+
+        .glass-surface {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2rem;
+            padding: clamp(2.25rem, 4vw, 3rem);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+        }
+
+        .glass-surface.alt {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-highlight {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-highlight::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        .hero-benefits li {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem 1.25rem;
+            border-radius: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-benefits span {
+            flex-shrink: 0;
+        }
+
+        .app-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem auto;
+            max-width: 1100px;
+            gap: 1rem;
+            position: sticky;
+            top: 1rem;
+            z-index: 5;
+        }
+
+        .app-nav h1 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .app-nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .app-nav-buttons button {
+            padding: 0.65rem 1.4rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .app-nav-buttons button.is-active {
+            background: var(--sas-highlight);
+            color: #ffffff;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .app-nav-buttons button:hover:not(.is-active) {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .app-stage {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .app-section {
+            display: none;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .app-section.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .section-padding {
+            padding: 4rem 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .section-padding {
+                padding: 6rem 2rem;
+            }
+        }
+
+        .hero-shell {
+            border-radius: 2rem;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .step-app-grid {
+            display: grid;
+            gap: 1.75rem;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            margin-top: 3rem;
+        }
+
+        .step-app-card {
+            position: relative;
+            padding: 2rem 1.5rem;
+            border-radius: 2rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .step-app-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(140deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3), rgba(240, 147, 251, 0.3));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .step-app-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .step-app-card:hover::before {
+            opacity: 0.5;
+        }
+
+        .step-app-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0 auto;
+        }
+
+        .step-app-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 1.5rem;
+            background: rgba(102, 126, 234, 0.1);
+            display: grid;
+            place-items: center;
+            margin: 0 auto;
+        }
+
+        .step-app-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--sas-ink);
+        }
+
+        .step-app-card p {
+            font-size: 0.95rem;
+            color: var(--sas-muted);
+        }
+
+        .step-app-card button,
+        .step-app-card a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-top: auto;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .resource-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .resource-icon {
+            width: 82px;
+            height: 82px;
+            border-radius: 24px;
+            background: rgba(102, 126, 234, 0.1);
+            display: grid;
+            place-items: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .live-tv-grid {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .live-tv-grid {
+                grid-template-columns: 2fr 1fr;
+                align-items: start;
+            }
+        }
+
+        .live-tv-primary {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .video-shell {
+            border-radius: 1.75rem;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            box-shadow: 0 25px 55px rgba(51, 65, 85, 0.18);
+        }
+
+        .pip-controls {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .pip-controls button {
+            padding: 0.75rem 1.35rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            color: var(--sas-ink);
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pip-controls button:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .live-tv-rail {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scroll-snap-type: x mandatory;
+        }
+
+        .live-tv-card {
+            flex: 0 0 clamp(220px, 24vw, 280px);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            scroll-snap-align: start;
+        }
+
+        .live-tv-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .live-tv-card .card-content {
+            padding: 1rem 1.1rem 1.3rem;
+        }
+
+        .live-tv-card h4 {
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--sas-ink);
+        }
+
+        .live-tv-card p {
+            font-size: 0.85rem;
+            color: var(--sas-muted);
+        }
+
+        .live-tv-transcript {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            padding: 1.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            line-height: 1.6;
+            color: var(--sas-muted);
+            backdrop-filter: blur(20px);
+        }
+
+        .live-tv-transcript h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--sas-ink);
+            margin-bottom: 0.9rem;
+        }
+
+        .live-tv-transcript p + p {
+            margin-top: 0.75rem;
+        }
+
+        .ipod-header {
+            text-align: center;
+            color: var(--sas-muted);
+        }
+
+        .ipod-header h3 {
+            font-weight: 700;
+            color: var(--sas-ink);
+            margin-bottom: 0.35rem;
+        }
+
+        .ipod-device {
+            max-width: 340px;
+            margin: 0 auto;
+            border-radius: 2rem;
+            padding: 1.5rem 1.75rem;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(214, 224, 255, 0.85));
+            border: 1px solid rgba(124, 140, 227, 0.35);
+            box-shadow: 0 25px 60px rgba(17, 24, 39, 0.18);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            position: relative;
+        }
+
+        .ipod-device::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .ipod-screen {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            height: 220px;
+            background: url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+            position: relative;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .ipod-screen::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(28, 22, 70, 0.15), rgba(28, 22, 70, 0.65));
+        }
+
+        .ipod-screen-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.25rem;
+            color: #fff;
+            z-index: 1;
+        }
+
+        .ipod-track-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .ipod-track-info span:first-child {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .ipod-track-info span:last-child {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .ipod-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .ipod-timebar {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: #4c1d95;
+        }
+
+        .ipod-controls input[type="range"] {
+            accent-color: #7b8de0;
+        }
+
+        .ipod-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .ipod-buttons button {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 999px;
+            border: none;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .ipod-buttons button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.35);
+        }
+
+        .ipod-sliders {
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .ipod-sliders label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--sas-muted);
+        }
+
+        .ipod-sliders input[type="range"] {
+            flex: 1;
+            accent-color: #7b8de0;
+        }
+
+        .ipod-sliders span {
+            min-width: 2.5rem;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .ipod-note {
+            font-size: 0.8rem;
+            color: var(--sas-muted);
+            text-align: center;
+        }
+
+        .live-tv-grid {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .live-tv-grid {
+                grid-template-columns: 2fr 1fr;
+                align-items: start;
+            }
+        }
+
+        .live-tv-primary {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .video-shell {
+            border-radius: 1.75rem;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            box-shadow: 0 25px 55px rgba(51, 65, 85, 0.18);
+        }
+
+        .pip-controls {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .pip-controls button {
+            padding: 0.75rem 1.35rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            color: var(--sas-ink);
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pip-controls button:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .live-tv-rail {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scroll-snap-type: x mandatory;
+        }
+
+        .live-tv-card {
+            flex: 0 0 clamp(220px, 24vw, 280px);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            scroll-snap-align: start;
+        }
+
+        .live-tv-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .live-tv-card .card-content {
+            padding: 1rem 1.1rem 1.3rem;
+        }
+
+        .live-tv-card h4 {
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--sas-ink);
+        }
+
+        .live-tv-card p {
+            font-size: 0.85rem;
+            color: var(--sas-muted);
+        }
+
+        .live-tv-transcript {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            padding: 1.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            line-height: 1.6;
+            color: var(--sas-muted);
+            backdrop-filter: blur(20px);
+        }
+
+        .live-tv-transcript h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--sas-ink);
+            margin-bottom: 0.9rem;
+        }
+
+        .live-tv-transcript p + p {
+            margin-top: 0.75rem;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid.two-col {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: left;
+        }
+
+        .form-field label {
+            font-weight: 600;
+            color: var(--sas-muted);
+            font-size: 0.95rem;
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            border-radius: 1rem;
+            padding: 0.85rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            color: var(--sas-ink);
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .form-progress {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-progress-track {
+            position: relative;
+            height: 10px;
+            background: rgba(99, 102, 241, 0.15);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .form-progress-fill {
+            position: absolute;
+            inset: 0;
+            width: 0%;
+            background: linear-gradient(120deg, #6366f1, #8b5cf6, #ec4899);
+            border-radius: inherit;
+            transition: width 0.4s ease;
+        }
+
+        .form-progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: rgba(79, 70, 229, 0.6);
+        }
+
+        .form-progress-steps span.active {
+            color: #4c1d95;
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn 0.45s ease;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-navigation {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            flex: 1;
+            min-width: 180px;
+            padding: 0.85rem 1.25rem;
+            border-radius: 999px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .control-secondary.nav-button {
+            background: rgba(255, 255, 255, 0.85);
+            color: #5b21b6;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+        }
+
+        .shimmer-button {
+            position: relative;
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(139, 92, 246, 0.9), rgba(236, 72, 153, 0.85));
+            overflow: hidden;
+        }
+
+        .shimmer-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: rotate(25deg) translateX(-120%);
+            animation: shimmerSlide 4s infinite;
+        }
+
+        .shimmer-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.35);
+        }
+
+        .nav-button.hidden {
+            display: none;
+        }
+
+        @keyframes shimmerSlide {
+            0% { transform: rotate(25deg) translateX(-120%); }
+            50% { transform: rotate(25deg) translateX(20%); }
+            100% { transform: rotate(25deg) translateX(120%); }
+        }
+
+        .signature-pad {
+            width: 100%;
+            height: 180px;
+            border-radius: 1.25rem;
+            border: 1px dashed rgba(99, 102, 241, 0.4);
+            background: rgba(255, 255, 255, 0.7);
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .signature-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 0.75rem;
+        }
+
+        .signature-toolbar button {
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            background: rgba(255, 255, 255, 0.85);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .plan-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .plan-card {
+            border-radius: 1.25rem;
+            padding: 1.25rem;
+            border: 1px solid rgba(124, 140, 227, 0.35);
+            background: rgba(255, 255, 255, 0.75);
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .plan-card:hover {
+            border-color: rgba(124, 140, 227, 0.6);
+            box-shadow: 0 20px 45px rgba(124, 140, 227, 0.2);
+        }
+
+        .facility-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .facility-card {
+            border-radius: 1.25rem;
+            border: 1px solid rgba(124, 140, 227, 0.25);
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.72);
+        }
+
+        .facility-card h4 {
+            font-weight: 700;
+            color: var(--sas-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 900px) {
+            .app-nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .app-nav-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .app-nav-buttons button {
+                flex: 1 1 45%;
+                text-alig
+                text-align: center;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .signature-note {
+            font-size: 0.8rem;
+            color: var(--sas-muted);
+        }
+
+        /* Auth Overlay Styles */
+        .auth-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 10001;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .auth-overlay.active {
+            display: flex;
+        }
+
+        .auth-modal {
+            background: rgba(26, 26, 26, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 48px;
+            max-width: 440px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .auth-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .auth-subtitle {
+            font-size: 16px;
+            opacity: 0.7;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .auth-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #667eea;
+        }
+
+        .auth-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .auth-btn-primary {
+            background: #667eea;
+            color: #fff;
+        }
+
+        .auth-btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .auth-btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 24px 0;
+            opacity: 0.5;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .auth-social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .auth-social-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .auth-footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .auth-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .auth-error.active {
+            display: block;
+        }
+
+        .auth-loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+</head>
+<body class="text-gray-200">
+    <!-- Auth Overlay -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-modal">
+            <div class="auth-header">
+                <h2 class="auth-title">Join Senior Agent Success</h2>
+                <p class="auth-subtitle">Sign up to access exclusive content</p>
+            </div>
+
+            <div class="auth-error" id="authError"></div>
+
+            <form class="auth-form" id="authForm">
+                <input 
+                    type="email" 
+                    class="auth-input" 
+                    id="emailInput" 
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email"
+                >
+                <input
+                    type="password"
+                    class="auth-input"
+                    id="passwordInput"
+                    placeholder="Password (optional)"
+                    style="display: none;"
+                    autocomplete="current-password"
+                >
+                <button type="submit" class="auth-btn auth-btn-primary" id="submitBtn">
+                    Continue
+                </button>
+            </form>
+
+            <div class="auth-divider">or</div>
+
+            <button class="auth-btn auth-social-btn" id="appleSignInBtn" style="display: none;">
+                <span>🍎</span>
+                <span>Continue with Apple</span>
+            </button>
+
+            <button class="auth-btn auth-social-btn" id="googleSignInBtn" style="display: none;">
+                <span>G</span>
+                <span>Continue with Google</span>
+            </button>
+
+            <div class="auth-footer">
+                By continuing, you agree to our 
+                <a href="#terms">Terms of Service</a> and 
+                <a href="#privacy">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="background"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    
+    <div class="page-shell">
+        <nav class="app-nav glass-surface alt">
+            <h1>Senior Agent Success</h1>
+            <div class="app-nav-buttons">
+                <a href="starter-example.html" class="inline-flex items-center justify-center bg-white text-purple-700 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl transform hover:scale-105">← Back to Directory</a>
+                <button class="is-active" data-section="overview">Overview</button>
+                <button data-section="journey">Success Path</button>
+                <button data-section="media">Media Hub</button>
+                <button data-section="registration">Registration</button>
+            </div>
+        </nav>
+        <main class="app-stage">
+            <section id="overview" class="app-section active">
+                <div class="hero-shell gradient-bg text-white section-padding overflow-hidden">
+                    <div class="max-w-6xl mx-auto" style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: start;">
+                        <div class="space-y-4">
+                            <span class="hero-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0h4" />
+                                </svg>
+                                Senior Agent Success
+                            </span>
+                            <h1 class="hero-title text-3xl font-bold leading-tight">Welcome to the Senior Agent Success Program - Let's Get Started!</h1>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="hero-preview">
+                                <div style="position: relative; width: 100%; border-radius: 12px; overflow: hidden; background: rgba(0,0,0,0.35);">
+                                    <div style="position: relative; padding-top: 56.25%;"></div>
+                                    <iframe id="tvPreviewIframe" src="tvnetwork.html" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; cursor: pointer;" title="TV Network Preview" onclick="window.location.href='tvnetwork.html'"></iframe>
+                                </div>
+                                <p class="text-center text-sm text-white/70 mt-2">Click to explore the full interactive experience</p>
+                            </div>
+                            <p class="hero-subheadline text-lg text-white/90">
+                                Congratulations and welcome to this unique and exclusive opportunity! Fewer than 10% of SRES® agents nationwide will be able to join the Senior Agent Success Program.
+                                We'd love to feature <span class="font-semibold">you</span> as the trusted Seniors Real Estate Specialist® in your market.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="max-w-6xl mx-auto mt-8 space-y-6 hero-copy">
+                            <div class="hero-highlight hero-panel text-sm md:text-base text-white/90 space-y-3">
+                                <p>
+                                    Attached is a link to our flipbook providing in-depth details about the benefits you'll be receiving and how they blend together, giving you powerful momentum as the leading Senior Agent in your community.
+                                </p>
+                                <p class="font-semibold">
+                                    The National Senior Agent Directory launches before the end of October, and openings are already filling fast. To secure your placement in your community, please reply within 24-72 hours.
+                                </p>
+                                <p class="flex items-center gap-2 text-white">
+                                    <span class="inline-flex h-2 w-2 rounded-full bg-white"></span>
+                                    <span>SeniorAgentsDirectory.com • Reserve your spotlight today</span>
+                                </p>
+                            </div>
+                            <ul class="hero-benefits grid md:grid-cols-2 gap-3 text-sm md:text-base text-white/85">
+                                <li class="flex items-start gap-3">
+                                    <span class="mt-1 h-2 w-2 rounded-full bg-white"></span>
+                                    Numerous lead opportunities from seniors and families ready for guidance.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="mt-1 h-2 w-2 rounded-full bg-white"></span>
+                                    Custom SRES® marketing materials, social posts, and flyers crafted for you.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="mt-1 h-2 w-2 rounded-full bg-white"></span>
+                                    Television exposure on Senior Lifestyle TV with future segment opportunities.
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="mt-1 h-2 w-2 rounded-full bg-white"></span>
+                                    Proactive facility outreach plus a dynamic listing in the National Senior Agent Directory.
+                                </li>
+                            </ul>
+                            <div class="hero-cta flex flex-col sm:flex-row gap-4">
+                                <button type="button" class="inline-flex items-center justify-center bg-white text-purple-700 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl transform hover:scale-105" data-switch="registration">
+                                    Secure Your Spot
+                                </button>
+                                <button type="button" class="inline-flex items-center justify-center bg-purple-800/60 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-purple-700/70 transition-all shadow-lg hover:shadow-xl transform hover:scale-105" data-switch="media">
+                                    Watch the Overview
+                                </button>
+                            </div>
+                            <p class="hero-footnote text-xs md:text-sm text-white/70">
+                                We feature SRES® agents nationwide. We are not affiliated with or endorsed by the National Association of REALTORS®. REALTOR® and SRES® are federally registered collective membership marks owned by the National Association of REALTORS®.
+                            </p>
+                        </div>
+                        <div class="hero-diagram">
+                            <div class="diagram-card floating-card step-item">
+                                <div class="diagram-icon">1</div>
+                                <h4>Personalized Invite</h4>
+                                <p class="text-sm text-white/80">
+                                    A curated welcome email delivers your invitation and gets your registration started.
+                                </p>
+                            </div>
+                            <svg class="diagram-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 32" fill="none">
+                                <path d="M2 16h150m0 0l-10-10m10 10l-10 10" stroke="url(#arrowGradient)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs>
+                                    <linearGradient id="arrowGradient" x1="2" y1="16" x2="156" y2="16" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#6366F1"/>
+                                        <stop offset="1" stop-color="#C4B5FD"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="diagram-card floating-card step-item">
+                                <div class="diagram-icon">2</div>
+                                <h4>Program Onboarding</h4>
+                                <p class="text-sm text-white/80">
+                                    Complete your registration, receive your proof package within 7 days, and tailor your marketing assets.
+                                </p>
+                            </div>
+                            <svg class="diagram-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 32" fill="none">
+                                <path d="M2 16h150m0 0l-10-10m10 10l-10 10" stroke="url(#arrowGradient)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="diagram-card floating-card step-item">
+                                <div class="diagram-icon">3</div>
+                                <h4>Launch &amp; Amplify</h4>
+                                <p class="text-sm text-white/80">
+                                    Claim your directory placement, appear on Senior Lifestyle TV, and build momentum in your community.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <section class="section-padding intro-section">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="glass-surface text-center">
+                            <h2 class="intro-heading text-3xl md:text-4xl font-bold mb-6 text-white">Welcome to Your Success Journey</h2>
+                            <p class="intro-copy text-lg md:text-xl text-gray-300 leading-relaxed">
+                                Discover how agents like you are growing their senior business and standing out in their markets.
+                                This program provides everything you need to excel in the senior space with proven tools,
+                                national exposure, and comprehensive support that blends marketing, media, and community momentum.
+                            </p>
+                            <p class="intro-copy mt-6 text-base md:text-lg text-gray-300 leading-relaxed">
+                                As soon as you complete your registration, our team begins crafting custom SRES® marketing assets for your review.
+                                Your profile moves directly into the National Senior Agents Directory, and you'll be ready to amplify your visibility the moment the directory launches.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section id="journey" class="app-section">
+                <section class="section-padding success-app-section">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="glass-surface">
+                            <div class="section-heading">
+                                <h2 class="text-3xl md:text-4xl font-bold text-white">Your 6-Step Success Path</h2>
+                                <p class="text-base md:text-lg text-gray-300 mt-4">
+                                    Breeze through each milestone with app-like simplicity—everything you need is one tap away.
+                                </p>
+                            </div>
+                            <div class="step-app-grid">
+                                <article class="step-app-card step-item">
+                                    <div class="step-app-badge">1</div>
+                                    <div class="step-app-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 6l12-3" />
+                                        </svg>
+                                    </div>
+                                    <h3>Podcast Kickoff</h3>
+                                    <p>Hear how top SRES® agents create momentum from day one.</p>
+                                    <button type="button" class="group text-purple-600 font-semibold hover:text-purple-800" data-switch="media">
+                                        Listen Now
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" class="transition-transform duration-200 group-hover:translate-x-1">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                </article>
+                                <article class="step-app-card step-item">
+                                    <div class="step-app-badge">2</div>
+                                    <div class="step-app-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3 3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                    </div>
+                                    <h3>Flipbook Tour</h3>
+                                    <p>Preview the program benefits, assets, and exposure waiting for you.</p>
+                                    <button type="button" class="group text-purple-600 font-semibold hover:text-purple-800" data-switch="media">
+                                        View Guide
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" class="transition-transform duration-200 group-hover:translate-x-1">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                </article>
+                                <article class="step-app-card step-item">
+                                    <div class="step-app-badge">3</div>
+                                    <div class="step-app-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 009-9m-9 9a9 9 0 00-9-9" />
+                                        </svg>
+                                    </div>
+                                    <h3>Directory Preview</h3>
+                                    <p>See how agents shine inside the National Senior Agent Directory.</p>
+                                    <a href="https://www.senioragentsdirectory.com" target="_blank" rel="noopener" class="group text-purple-600 font-semibold hover:text-purple-800 inline-flex items-center gap-2">
+                                        Browse Live
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" class="transition-transform duration-200 group-hover:translate-x-1">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </a>
+                                </article>
+                                <article class="step-app-card step-item">
+                                    <div class="step-app-badge">4</div>
+                                    <div class="step-app-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <h3>Network Spotlight</h3>
+                                    <p>Preview Senior Lifestyle TV segments and streaming placements.</p>
+                                    <button type="button" class="group text-purple-600 font-semibold hover:text-purple-800" data-switch="media">
+                                        Watch Overview
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" class="transition-transform duration-200 group-hover:translate-x-1">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                </article>
+                                <article class="step-app-card step-item">
+                                    <div class="step-app-badge">5</div>
+                                    <div class="step-app-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                    <h3>Profile Build</h3>
+                                    <p>Upload your headshot, bio, and local partners for instant customization.</p>
+                                    <button type="button" class="group text-purple-600 font-semibold hover:text-purple-800" data-switch="registration">
+                                        <span data-feature="photo_uploads" data-onboarded>Submit Assets</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" class="transition-transform duration-200 group-hover:translate-x-1">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                </article>
+                                <article class="step-app-card step-item">
+                                    <div class="step-app-badge">6</div>
+                                    <div class="step-app-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                    <h3>Momentum Launch</h3>
+                                    <p>Activate outreach, directory placement, and streaming exposure together.</p>
+                                    <button type="button" class="group text-purple-600 font-semibold hover:text-purple-800" data-switch="media">
+                                        Start Rolling
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" class="transition-transform duration-200 group-hover:translate-x-1">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section id="media" class="app-section">
+                <section class="section-padding media-section">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="glass-surface alt live-tv-grid">
+                            <div class="live-tv-primary">
+                                <div class="video-shell">
+                                    <video id="welcomeVideo" class="w-full" controls playsinline preload="metadata" poster="https://images.pexels.com/photos/5712498/pexels-photo-5712498.jpeg">
+                                        <source src="./media_SRES_Agent_Marketing_Program.mp4" type="video/mp4">
+                                        Your browser does not support embedded videos. Download the overview video to watch offline.
+                                    </video>
+                                </div>
+                                <div class="pip-controls">
+                                    <button id="videoPlay" type="button">Play</button>
+                                    <button id="videoMute" type="button">Mute</button>
+                                    <label class="flex items-center gap-2 text-sm text-gray-700 font-semibold">
+                                        Speed
+                                        <input id="videoSpeed" type="range" min="0.5" max="2" step="0.25" value="1">
+                                        <span id="videoSpeedDisplay" class="timecode text-purple-700">1x</span>
+                                    </label>
+                                    <button id="pipToggle" type="button">Open in Picture-in-Picture</button>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="timecode" id="videoCurrent">0:00</span>
+                                    <input id="videoProgress" type="range" min="0" max="100" value="0" class="flex-1">
+                                    <span class="timecode" id="videoDuration">0:00</span>
+                                </div>
+                                <div class="live-tv-rail">
+                                    <div class="live-tv-card">
+                                        <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=600&q=80" alt="Studio interview still">
+                                        <div class="card-content">
+                                            <h4>Studio Spotlight</h4>
+                                            <p>Meet the featured SRES® agent for this week’s television segment.</p>
+                                        </div>
+                                    </div>
+                                    <div class="live-tv-card">
+                                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80" alt="Community outreach">
+                                        <div class="card-content">
+                                            <h4>Community Outreach</h4>
+                                            <p>See how our concierge team introduces you to senior communities.</p>
+                                        </div>
+                                    </div>
+                                    <div class="live-tv-card">
+                                        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80" alt="Marketing materials">
+                                        <div class="card-content">
+                                            <h4>Marketing Toolkit</h4>
+                                            <p>Preview the social tiles, flyers, and TV banners crafted for your launch.</p>
+                                        </div>
+                                    </div>
+                                    <div class="live-tv-card">
+                                        <img src="https://images.unsplash.com/photo-1454166155302-ef4863c27e70?auto=format&fit=crop&w=600&q=80" alt="Networking webinar">
+                                        <div class="card-content">
+                                            <h4>Agent Roundtable</h4>
+                                            <p>Watch highlights from our nationwide networking webinars.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <aside class="live-tv-transcript">
+                                <h3>Latest Broadcast Transcript</h3>
+                                <p><strong>Host:</strong> “Welcome back to Senior Lifestyle TV. Today we’re excited to introduce Jordan Lee, the newly featured Senior Agent Success partner serving the Austin metro. Jordan, you’ve been helping downsizing clients for over a decade—what keeps you motivated?”</p>
+                                <p><strong>Jordan:</strong> “For me it’s the moments when a family feels heard. We combine patient guidance with smart systems, and the Senior Agent Success program gives us the marketing lift to reach the right people faster.”</p>
+                                <p><strong>Host:</strong> “If you’d like to connect with Jordan or another trusted SRES® professional, visit SeniorAgentsDirectory.com. Coming up next, we look at how our concierge team spotlights you across streaming, social, and local facility outreach.”</p>
+                            </aside>
+                        </div>
+                    </div>
+                </section>
+                <section class="section-padding">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="glass-surface alt">
+                            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center text-white">Access Your Resources</h2>
+                            <div class="grid md:grid-cols-3 gap-8">
+                                <div class="resource-card text-center">
+                                    <div class="resource-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 6l12-3" />
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-xl font-semibold mb-2 text-white">Agent Success Podcast</h3>
+                                    <p class="text-gray-300 mb-4">Listen to real success stories and onboarding insights.</p>
+                                    <button type="button" class="text-purple-400 font-semibold hover:text-purple-300" data-switch="media">Listen →</button>
+                                </div>
+                                <div class="resource-card text-center">
+                                    <div class="resource-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-xl font-semibold mb-2 text-white">Program Guide</h3>
+                                    <p class="text-gray-300 mb-4">View the interactive flipbook for full benefits.</p>
+                                    <button type="button" class="text-purple-400 font-semibold hover:text-purple-300" data-switch="media">View Guide →</button>
+                                </div>
+                                <div class="resource-card text-center">
+                                    <div class="resource-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-xl font-semibold mb-2 text-white">Video Network</h3>
+                                    <p class="text-gray-300 mb-4">Watch featured streams from Senior Lifestyle TV.</p>
+                                    <button type="button" class="text-purple-400 font-semibold hover:text-purple-300" data-switch="media">Watch Now →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <section id="registration" class="app-section">
+                <section class="section-padding form-section">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="glass-surface">
+                            <div class="form-header">
+                                <span class="hero-badge">Registration Preview</span>
+                                <h2 class="text-3xl md:text-4xl font-bold text-white mt-4">Secure Your Senior Agent Spotlight</h2>
+                                <p class="form-subtitle text-gray-300">
+                                    Complete this guided flow to reserve your placement. No payment processing here—just the essentials our team needs to craft your launch package.
+                                </p>
+                            </div>
+                            <div class="form-progress">
+                                <div class="form-progress-track">
+                                    <div class="form-progress-fill" id="formProgressFill"></div>
+                                </div>
+                                <div class="form-progress-steps">
+                                    <span class="active">Profile</span>
+                                    <span>Practice</span>
+                                    <span>Branding</span>
+                                    <span>Confirm</span>
+                                </div>
+                            </div>
+                            <form id="sasStepper" class="form-shell" novalidate>
+                                <div class="form-step active" data-step="0">
+                                    <div class="form-grid two-col">
+                                        <div class="form-field">
+                                            <label for="agentFirstName">First Name</label>
+                                            <input type="text" id="agentFirstName" name="agentFirstName" placeholder="Jordan" required autocomplete="given-name">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="agentLastName">Last Name</label>
+                                            <input type="text" id="agentLastName" name="agentLastName" placeholder="Lee" required autocomplete="family-name">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="agentPhone">Mobile</label>
+                                            <input type="tel" id="agentPhone" name="agentPhone" placeholder="(555) 123-4567" autocomplete="tel">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="agentEmailPrimary">Primary Email</label>
+                                            <input type="email" id="agentEmailPrimary" name="agentEmailPrimary" placeholder="you@example.com" required autocomplete="email">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="agentEmailLeads">Lead Response Email</label>
+                                            <input type="email" id="agentEmailLeads" name="agentEmailLeads" placeholder="leads@example.com" autocomplete="email">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="agentWebsite">Website</label>
+                                            <input type="url" id="agentWebsite" name="agentWebsite" placeholder="https://yourwebsite.com" autocomplete="url">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-step" data-step="1">
+                                    <div class="form-grid two-col">
+                                        <div class="form-field">
+                                            <label for="company">Company / Brokerage</label>
+                                            <input type="text" id="company" name="company" placeholder="Brokerage or team name">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="serviceArea">Service Area (City/Region)</label>
+                                            <input type="text" id="serviceArea" name="serviceArea" placeholder="City, Region">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="brokerageLicense">Brokerage License Number &amp; State</label>
+                                            <input type="text" id="brokerageLicense" name="brokerageLicense" placeholder="123456 / State">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="agentLicense">Agent License Number</label>
+                                            <input type="text" id="agentLicense" name="agentLicense" placeholder="License ID">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="appointmentLink">Appointment Booking Link</label>
+                                            <input type="url" id="appointmentLink" name="appointmentLink" placeholder="Calendly or scheduling link">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="hours">Hours of Operation</label>
+                                            <input type="text" id="hours" name="hours" placeholder="Mon-Fri 9am-5pm">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="payments">Accepted Forms of Payment</label>
+                                            <input type="text" id="payments" name="payments" placeholder="Visa, ACH, etc.">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="yearLicensed">Year Licensed / Experience</label>
+                                            <input type="text" id="yearLicensed" name="yearLicensed" placeholder="Licensed since 2012">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="awards">Awards / Certifications</label>
+                                            <input type="text" id="awards" name="awards" placeholder="Top Producer, CRS, etc.">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="motto">Personal Motto or Quote</label>
+                                            <input type="text" id="motto" name="motto" placeholder="“Serving Seniors with heart”">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-step" data-step="2">
+                                    <div class="form-grid two-col">
+                                        <div class="form-field">
+                                            <label for="addressLine1">Address Line 1</label>
+                                            <input type="text" id="addressLine1" name="addressLine1" placeholder="123 Main Street" autocomplete="address-line1">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="addressLine2">Address Line 2</label>
+                                            <input type="text" id="addressLine2" name="addressLine2" placeholder="Suite / Unit" autocomplete="address-line2">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="city">City</label>
+                                            <input type="text" id="city" name="city" placeholder="City" autocomplete="address-level2">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="state">State</label>
+                                            <input type="text" id="state" name="state" placeholder="State" autocomplete="address-level1">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="zip">ZIP / Postal Code</label>
+                                            <input type="text" id="zip" name="zip" placeholder="ZIP" autocomplete="postal-code">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="shortBio">Short Bio (max 170 characters)</label>
+                                            <textarea id="shortBio" name="shortBio" rows="3" maxlength="170" placeholder="Share what makes you the trusted SRES® in your market."></textarea>
+                                            <small id="shortBioCounter" class="text-xs text-gray-500">170 characters remaining</small>
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="socialLinks">Social Media Links</label>
+                                            <textarea id="socialLinks" name="socialLinks" rows="3" placeholder="Facebook, LinkedIn, Instagram, YouTube"></textarea>
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="profileCustomization">Profile Customization Notes</label>
+                                            <input type="text" id="profileCustomization" name="profileCustomization" placeholder="Link to pull listings/photos/video">
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="brandingNotes">Media &amp; Branding Notes</label>
+                                            <textarea id="brandingNotes" name="brandingNotes" rows="3" placeholder="Anything else we should include in your profile."></textarea>
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="headshot">Upload Headshot &amp; Logo</label>
+                                            <input type="file" id="headshot" name="headshot" accept="image/*" multiple>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-step" data-step="3">
+                                    <div class="form-grid">
+                                        <div class="form-field">
+                                            <label class="inline-flex items-center gap-3">
+                                                <input type="checkbox" id="confirmSres" name="confirmSres" required>
+                                                <span>I confirm I hold an active SRES® designation</span>
+                                            </label>
+                                        </div>
+                                        <div class="facility-grid">
+                                            <div class="facility-card">
+                                                <h4>Senior Facility #1</h4>
+                                                <div class="form-grid two-col">
+                                                    <div class="form-field">
+                                                        <label for="facility1Name">Facility Name</label>
+                                                        <input type="text" id="facility1Name" name="facility1Name" placeholder="Community or organization">
+                                                    </div>
+                                                    <div class="form-field">
+                                                        <label for="facility1Contact">Contact Name</label>
+                                                        <input type="text" id="facility1Contact" name="facility1Contact" placeholder="Contact person">
+                                                    </div>
+                                                    <div class="form-field">
+                                                        <label for="facility1Email">Contact Email</label>
+                                                        <input type="email" id="facility1Email" name="facility1Email" placeholder="name@example.com">
+                                                    </div>
+                                                    <div class="form-field">
+                                                        <label for="facility1Phone">Contact Phone</label>
+                                                        <input type="tel" id="facility1Phone" name="facility1Phone" placeholder="(555) 123-4567">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="facility-card">
+                                                <h4>Senior Facility #2</h4>
+                                                <div class="form-grid two-col">
+                                                    <div class="form-field">
+                                                        <label for="facility2Name">Facility Name</label>
+                                                        <input type="text" id="facility2Name" name="facility2Name" placeholder="Community or organization">
+                                                    </div>
+                                                    <div class="form-field">
+                                                        <label for="facility2Contact">Contact Name</label>
+                                                        <input type="text" id="facility2Contact" name="facility2Contact" placeholder="Contact person">
+                                                    </div>
+                                                    <div class="form-field">
+                                                        <label for="facility2Email">Contact Email</label>
+                                                        <input type="email" id="facility2Email" name="facility2Email" placeholder="name@example.com">
+                                                    </div>
+                                                    <div class="form-field">
+                                                        <label for="facility2Phone">Contact Phone</label>
+                                                        <input type="tel" id="facility2Phone" name="facility2Phone" placeholder="(555) 123-4567">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="facility-card">
+                                                <h4>Senior Facility #3</h4>
+                                                <div class="form-grid two-col">
+                                                    <div class="form-field">
+                                                        <label for="facility3Name">Facility Name</label>
+                                                        <input type="text" id="facility3Name" name="facility3Name" placeholder="Community or organization">
+                                                    </div>
+                                                    <div class="form-field">
+                                                        <label for="facility3Contact">Contact Name</label>
+                                                        <input type="text" id="facility3Contact" name="facility3Contact" placeholder="Contact person">
+                                                    </div>
+                                                    <div class="form-field">
+                                                        <label for="facility3Email">Contact Email</label>
+                                                        <input type="email" id="facility3Email" name="facility3Email" placeholder="name@example.com">
+                                                    </div>
+                                                    <div class="form-field">
+                                                        <label for="facility3Phone">Contact Phone</label>
+                                                        <input type="tel" id="facility3Phone" name="facility3Phone" placeholder="(555) 123-4567">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-field">
+                                            <label>Program Plan</label>
+                                            <div class="plan-grid">
+                                                <label class="plan-card">
+                                                    <span>
+                                                        <strong>Annual Momentum Plan</strong>
+                                                        <p class="text-sm text-gray-600">$1,232.50 one-time (includes 15% savings)</p>
+                                                    </span>
+                                                    <input type="radio" name="programPlan" value="annual" required>
+                                                </label>
+                                                <label class="plan-card">
+                                                    <span>
+                                                        <strong>Monthly Growth Plan</strong>
+                                                        <p class="text-sm text-gray-600">$250 setup + $100 per month thereafter</p>
+                                                    </span>
+                                                    <input type="radio" name="programPlan" value="monthly" required>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="form-field">
+                                            <label class="inline-flex items-center gap-3">
+                                                <input type="checkbox" id="terms" name="terms" required>
+                                                <span>I have read and agree to the Terms &amp; Conditions outlined above.</span>
+                                            </label>
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="comments">Comments</label>
+                                            <textarea id="comments" name="comments" rows="3" placeholder="Share anything else you'd like us to know."></textarea>
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="signatureCanvas">Signature</label>
+                                            <canvas id="signatureCanvas" class="signature-pad"></canvas>
+                                            <div class="signature-toolbar">
+                                                <button type="button" id="clearSignature">Clear Signature</button>
+                                            </div>
+                                            <span class="signature-note">Use your mouse, trackpad, or finger to sign.</span>
+                                            <input type="hidden" id="signatureData" name="signatureData">
+                                        </div>
+                                        <div class="form-field">
+                                            <label class="inline-flex items-center gap-3">
+                                                <input type="checkbox" id="humanCheck" name="humanCheck" required>
+                                                <span>I’m not a robot</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-navigation">
+                                    <button type="button" class="nav-button control-secondary prev" id="formPrev">Previous</button>
+                                    <button type="button" class="nav-button shimmer-button next" id="formNext">Next Step</button>
+                                    <button type="submit" class="nav-button shimmer-button hidden submit" id="formSubmit">Reserve My Placement</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+                <section id="enrollment" class="section-padding gradient-bg text-white">
+                    <div class="max-w-4xl mx-auto text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Join?</h2>
+                        <p class="text-xl mb-8 opacity-90">Take the next step in growing your senior business</p>
+                        <div class="flex flex-col md:flex-row gap-4 justify-center">
+                                <button type="button" data-feature="listing_uploads" data-onboarded class="bg-white text-purple-700 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl transform hover:scale-105" data-switch="registration">
+                                Complete Enrollment Form
+                            </button>
+                            <a id="payment" href="#" class="bg-purple-800 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-purple-900 transition-all shadow-lg hover:shadow-xl transform hover:scale-105">
+                                View Payment Options
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+        <footer class="py-12 text-gray-300">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="glass-surface alt text-center">
+                    <p class="mb-6 text-gray-300">&copy; 2024 Senior Agent Success Program. All rights reserved.</p>
+                    <div class="flex justify-center space-x-6 text-sm font-semibold text-purple-400">
+                        <a href="#" class="hover:text-purple-300 transition-colors">Privacy Policy</a>
+                        <a href="#" class="hover:text-purple-300 transition-colors">Terms of Service</a>
+                        <a href="#" class="hover:text-purple-300 transition-colors">Compliance</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        const sections = Array.from(document.querySelectorAll('.app-section'));
+        const navButtons = Array.from(document.querySelectorAll('.app-nav-buttons button'));
+
+        function activateSection(id) {
+            sections.forEach(section => {
+                section.classList.toggle('active', section.id === id);
+            });
+            navButtons.forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.section === id);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => activateSection(btn.dataset.section));
+        });
+
+        document.addEventListener('click', (evt) => {
+            const switcher = evt.target.closest('[data-switch]');
+            if (switcher) {
+                const target = switcher.dataset.switch;
+                if (target) {
+                    activateSection(target);
+                }
+            }
+        });
+
+        const form = document.getElementById('sasStepper');
+        const formSteps = Array.from(form.querySelectorAll('.form-step'));
+        const nextButton = document.getElementById('formNext');
+        const prevButton = document.getElementById('formPrev');
+        const submitButton = document.getElementById('formSubmit');
+        const progressFill = document.getElementById('formProgressFill');
+        const progressLabels = Array.from(document.querySelectorAll('.form-progress-steps span'));
+        const DRAFT_KEY = 'sas-form-draft';
+        let currentStepIndex = 0;
+
+        const shortBio = document.getElementById('shortBio');
+        const shortBioCounter = document.getElementById('shortBioCounter');
+        if (shortBio && shortBioCounter) {
+            shortBio.addEventListener('input', () => {
+                const remaining = 170 - shortBio.value.length;
+                shortBioCounter.textContent = `${remaining} characters remaining`;
+            });
+        }
+
+        function saveDraft() {
+            const data = Object.fromEntries(new FormData(form));
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+        }
+
+        function restoreDraft() {
+            const raw = localStorage.getItem(DRAFT_KEY);
+            if (!raw) return;
+            try {
+                const data = JSON.parse(raw);
+                Object.entries(data).forEach(([key, value]) => {
+                    const field = form.elements.namedItem(key);
+                    if (!field) return;
+                    if (field.type === 'checkbox' || field.type === 'radio') {
+                        if (Array.isArray(field)) {
+                            Array.from(field).forEach(el => {
+                                el.checked = Array.isArray(value) ? value.includes(el.value) : value === el.value;
+                            });
+                        } else {
+                            field.checked = value === 'on' || value === field.value;
+                        }
+                    } else if (field.type === 'file') {
+                        // skip file inputs
+                    } else if (field.length && field.tagName !== 'SELECT') {
+                        Array.from(field).forEach((el, idx) => el.value = Array.isArray(value) ? value[idx] || '' : value);
+                    } else {
+                        field.value = value;
+                    }
+                });
+            } catch (err) {
+                console.warn('Draft restore failed', err);
+            }
+        }
+
+        function updateStepper() {
+            formSteps.forEach((step, index) => step.classList.toggle('active', index === currentStepIndex));
+            prevButton.disabled = currentStepIndex === 0;
+            nextButton.classList.toggle('hidden', currentStepIndex === formSteps.length - 1);
+            submitButton.classList.toggle('hidden', currentStepIndex !== formSteps.length - 1);
+
+            const progressRatio = formSteps.length > 1 ? currentStepIndex / (formSteps.length - 1) : 1;
+            progressFill.style.width = `${Math.max(progressRatio * 100, 5)}%`;
+
+            progressLabels.forEach((label, index) => {
+                label.classList.toggle('active', index <= currentStepIndex);
+            });
+        }
+
+        function validateStep() {
+            const currentFields = Array.from(formSteps[currentStepIndex].querySelectorAll('input, select, textarea'));
+            const invalidField = currentFields.find(field => !field.checkValidity());
+            if (invalidField) {
+                invalidField.reportValidity();
+                return false;
+            }
+            return true;
+        }
+
+        nextButton.addEventListener('click', () => {
+            if (!validateStep()) return;
+            if (currentStepIndex < formSteps.length - 1) {
+                currentStepIndex += 1;
+                updateStepper();
+                saveDraft();
+            }
+        });
+
+        prevButton.addEventListener('click', () => {
+            if (currentStepIndex > 0) {
+                currentStepIndex -= 1;
+                updateStepper();
+            }
+        });
+
+        form.addEventListener('input', () => {
+            saveDraft();
+        });
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (!validateStep()) return;
+            saveDraft();
+            submitButton.textContent = 'Details Received';
+            submitButton.disabled = true;
+            nextButton.disabled = true;
+            prevButton.disabled = true;
+        });
+
+        restoreDraft();
+        updateStepper();
+
+        const canvas = document.getElementById('signatureCanvas');
+        const signatureData = document.getElementById('signatureData');
+        const clearSignatureBtn = document.getElementById('clearSignature');
+        if (canvas && signatureData) {
+            const ctx = canvas.getContext('2d');
+            let drawing = false;
+            let hasSignature = false;
+
+            const resize = () => {
+                const data = canvas.toDataURL();
+                const ratio = window.devicePixelRatio || 1;
+                canvas.width = canvas.offsetWidth * ratio;
+                canvas.height = canvas.offsetHeight * ratio;
+                ctx.scale(ratio, ratio);
+                if (hasSignature) {
+                    const img = new Image();
+                    img.onload = () => ctx.drawImage(img, 0, 0, canvas.offsetWidth, canvas.offsetHeight);
+                    img.src = data;
+                }
+            };
+
+            resize();
+            window.addEventListener('resize', resize);
+
+            const startDrawing = (x, y) => {
+                drawing = true;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            };
+
+            const draw = (x, y) => {
+                if (!drawing) return;
+                ctx.lineTo(x, y);
+                ctx.strokeStyle = '#4c1d95';
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+                hasSignature = true;
+                signatureData.value = canvas.toDataURL();
+            };
+
+            const stopDrawing = () => {
+                drawing = false;
+                ctx.closePath();
+            };
+
+            const getCoords = (event) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = (event.clientX || event.touches?.[0]?.clientX) - rect.left;
+                const y = (event.clientY || event.touches?.[0]?.clientY) - rect.top;
+                return { x, y };
+            };
+
+            canvas.addEventListener('pointerdown', (event) => {
+                canvas.setPointerCapture(event.pointerId);
+                const { x, y } = getCoords(event);
+                startDrawing(x, y);
+            });
+
+            canvas.addEventListener('pointermove', (event) => {
+                if (!drawing) return;
+                const { x, y } = getCoords(event);
+                draw(x, y);
+            });
+
+            canvas.addEventListener('pointerup', stopDrawing);
+            canvas.addEventListener('pointerleave', stopDrawing);
+
+            if (clearSignatureBtn) {
+                clearSignatureBtn.addEventListener('click', () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    signatureData.value = '';
+                    hasSignature = false;
+                });
+            }
+        }
+
+        document.addEventListener('pointerdown', () => {
+            if (window.gsap) {
+                window.gsap.ticker.active = true;
+            }
+        }, { once: true });
+
+        window.addEventListener('load', () => {
+            const gsapInstance = window.gsap;
+            if (!gsapInstance) return;
+
+            if (window.ScrollTrigger) {
+                gsapInstance.registerPlugin(window.ScrollTrigger);
+            }
+
+            const heroTimeline = gsapInstance.timeline({ defaults: { duration: 0.9, ease: 'power3.out' } });
+            heroTimeline
+                .from('.hero-badge', { y: -24, opacity: 0 })
+                .from('.hero-title', { y: 48, opacity: 0 }, '-=0.45')
+                .from('.hero-subheadline', { y: 32, opacity: 0 }, '-=0.4')
+                .from('.hero-panel', { y: 24, opacity: 0 }, '-=0.35')
+                .from('.hero-benefits li', { y: 24, opacity: 0, stagger: 0.12 }, '-=0.25')
+                .from('.hero-cta button', { y: 28, opacity: 0, stagger: 0.1 }, '-=0.2')
+                .from('.hero-footnote', { opacity: 0 }, '-=0.2')
+                .from('.hero-diagram .diagram-card', { y: 28, opacity: 0, stagger: 0.15 }, '-=0.4');
+
+            gsapInstance.to('.floating-card', {
+                y: 16,
+                duration: 3.5,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+                stagger: 0.25
+            });
+
+            if (window.ScrollTrigger) {
+                const { ScrollTrigger } = window;
+
+                gsapInstance.utils.toArray('.step-item').forEach((card) => {
+                    ScrollTrigger.create({
+                        trigger: card,
+                        start: 'top 85%',
+                        onEnter: () => {
+                            gsapInstance.to(card, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' });
+                        }
+                    });
+                });
+
+                gsapInstance.utils.toArray('.media-item').forEach((item) => {
+                    gsapInstance.from(item, {
+                        opacity: 0,
+                        y: 40,
+                        duration: 1,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: item,
+                            start: 'top 80%'
+                        }
+                    });
+                });
+
+                gsapInstance.utils.toArray('.resource-card').forEach((card) => {
+                    gsapInstance.from(card, {
+                        opacity: 0,
+                        y: 32,
+                        duration: 0.8,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 85%'
+                        }
+                    });
+                });
+            }
+        });
+
+        const video = document.getElementById('welcomeVideo');
+        if (video) {
+            const videoPlay = document.getElementById('videoPlay');
+            const videoMute = document.getElementById('videoMute');
+            const videoProgress = document.getElementById('videoProgress');
+            const videoSpeed = document.getElementById('videoSpeed');
+            const videoSpeedDisplay = document.getElementById('videoSpeedDisplay');
+            const videoCurrent = document.getElementById('videoCurrent');
+            const videoDuration = document.getElementById('videoDuration');
+            const pipToggle = document.getElementById('pipToggle');
+
+            const formatTime = (seconds) => {
+                if (isNaN(seconds) || !isFinite(seconds)) {
+                    return '0:00';
+                }
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60).toString().padStart(2, '0');
+                return `${mins}:${secs}`;
+            };
+
+            const syncVideoProgress = () => {
+                videoProgress.value = video.duration ? (video.currentTime / video.duration) * 100 : 0;
+                videoCurrent.textContent = formatTime(video.currentTime);
+                videoDuration.textContent = formatTime(video.duration);
+            };
+
+            videoPlay.addEventListener('click', () => {
+                if (video.paused) {
+                    video.play();
+                } else {
+                    video.pause();
+                }
+            });
+
+            video.addEventListener('play', () => {
+                videoPlay.textContent = 'Pause';
+            });
+
+            video.addEventListener('pause', () => {
+                videoPlay.textContent = 'Play';
+            });
+
+            videoMute.addEventListener('click', () => {
+                video.muted = !video.muted;
+                videoMute.textContent = video.muted ? 'Unmute' : 'Mute';
+            });
+
+            videoProgress.addEventListener('input', () => {
+                if (video.duration) {
+                    const newTime = (videoProgress.value / 100) * video.duration;
+                    video.currentTime = newTime;
+                }
+            });
+
+            videoSpeed.addEventListener('input', () => {
+                const rate = Number(videoSpeed.value);
+                video.playbackRate = rate;
+                videoSpeedDisplay.textContent = `${rate.toFixed(2).replace(/\.0+$/, '')}x`;
+            });
+
+            video.addEventListener('timeupdate', syncVideoProgress);
+            video.addEventListener('loadedmetadata', syncVideoProgress);
+            video.addEventListener('ratechange', () => {
+                const rate = video.playbackRate;
+                videoSpeed.value = rate;
+                videoSpeedDisplay.textContent = `${rate.toFixed(2).replace(/\.0+$/, '')}x`;
+            });
+
+            if (pipToggle) {
+                const setPipLabel = (isActive) => {
+                    pipToggle.textContent = isActive ? 'Exit Picture-in-Picture' : 'Open in Picture-in-Picture';
+                };
+
+                setPipLabel(document.pictureInPictureElement === video);
+
+                pipToggle.addEventListener('click', async () => {
+                    if (!document.pictureInPictureEnabled || typeof video.requestPictureInPicture !== 'function') {
+                        pipToggle.disabled = true;
+                        pipToggle.textContent = 'PiP Not Supported';
+                        return;
+                    }
+                    try {
+                        if (document.pictureInPictureElement === video) {
+                            await document.exitPictureInPicture();
+                        } else {
+                            await video.requestPictureInPicture();
+                        }
+                    } catch (error) {
+                        console.warn('Picture-in-Picture request failed', error);
+                    }
+                });
+
+                video.addEventListener('enterpictureinpicture', () => setPipLabel(true));
+                video.addEventListener('leavepictureinpicture', () => setPipLabel(false));
+            }
+        }
+
+        const audio = document.getElementById('welcomeAudio');
+        if (audio) {
+            const audioPlay = document.getElementById('audioPlay');
+            const audioMute = document.getElementById('audioMute');
+            const audioProgress = document.getElementById('audioProgress');
+            const audioSpeed = document.getElementById('audioSpeed');
+            const audioSpeedDisplay = document.getElementById('audioSpeedDisplay');
+            const audioVolume = document.getElementById('audioVolume');
+            const audioCurrent = document.getElementById('audioCurrent');
+            const audioDuration = document.getElementById('audioDuration');
+
+            const formatTime = (seconds) => {
+                if (isNaN(seconds) || !isFinite(seconds)) {
+                    return '0:00';
+                }
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60).toString().padStart(2, '0');
+                return `${mins}:${secs}`;
+            };
+
+            const syncAudioProgress = () => {
+                audioProgress.value = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+                audioCurrent.textContent = formatTime(audio.currentTime);
+                audioDuration.textContent = formatTime(audio.duration);
+            };
+
+            audioPlay.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play();
+                } else {
+                    audio.pause();
+                }
+            });
+
+            audio.addEventListener('play', () => {
+                audioPlay.textContent = 'Pause Audio';
+            });
+
+            audio.addEventListener('pause', () => {
+                audioPlay.textContent = 'Play Audio';
+            });
+
+            audioMute.addEventListener('click', () => {
+                audio.muted = !audio.muted;
+                audioMute.textContent = audio.muted ? 'Unmute' : 'Mute';
+            });
+
+            audioProgress.addEventListener('input', () => {
+                if (audio.duration) {
+                    audio.currentTime = (audioProgress.value / 100) * audio.duration;
+                }
+            });
+
+            audioSpeed.addEventListener('input', () => {
+                const rate = Number(audioSpeed.value);
+                audio.playbackRate = rate;
+                audioSpeedDisplay.textContent = `${rate.toFixed(2).replace(/\.0+$/, '')}x`;
+            });
+
+            audioVolume.addEventListener('input', () => {
+                audio.volume = Number(audioVolume.value);
+            });
+
+            audio.addEventListener('timeupdate', syncAudioProgress);
+            audio.addEventListener('loadedmetadata', syncAudioProgress);
+            audio.addEventListener('ratechange', () => {
+                const rate = audio.playbackRate;
+                audioSpeed.value = rate;
+                audioSpeedDisplay.textContent = `${rate.toFixed(2).replace(/\.0+$/, '')}x`;
+            });
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW registration failed', err));
+            });
+        }
+
+        // ============================================
+        // AUTH SYSTEM
+        // ============================================
+
+        // Session Management
+        function isAuthenticated() {
+            const token = localStorage.getItem('authToken');
+            const expiry = localStorage.getItem('authExpiry');
+            if (!token || !expiry) return false;
+            if (Date.now() > parseInt(expiry)) {
+                logout();
+                return false;
+            }
+            return true;
+        }
+
+        function setAuthSession(email, token) {
+            const expiry = Date.now() + (7 * 24 * 60 * 60 * 1000);
+            localStorage.setItem('authToken', token);
+            localStorage.setItem('authEmail', email);
+            localStorage.setItem('authExpiry', expiry.toString());
+        }
+
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('authEmail');
+            localStorage.removeItem('authExpiry');
+        }
+
+        // Device Detection
+        function getDeviceType() {
+            const ua = navigator.userAgent;
+            if (/iPhone|iPad|iPod/.test(ua)) return 'ios';
+            if (/Macintosh|Mac OS X/.test(ua)) return 'mac';
+            if (/Android/.test(ua)) return 'android';
+            return 'other';
+        }
+
+        function getDeviceInfo() {
+            return {
+                type: getDeviceType(),
+                userAgent: navigator.userAgent,
+                platform: navigator.platform,
+                language: navigator.language
+            };
+        }
+
+        // Show/Hide Auth Overlay
+        function showAuthOverlay() {
+            document.getElementById('authOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideAuthOverlay() {
+            document.getElementById('authOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Error Display
+        function showError(message) {
+            const errorEl = document.getElementById('authError');
+            errorEl.textContent = message;
+            errorEl.classList.add('active');
+            setTimeout(() => errorEl.classList.remove('active'), 5000);
+        }
+
+        // Email Validation
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Grist API Integration
+        async function captureEmailToGrist(email, deviceInfo) {
+            try {
+                await fetch('/api/leads/capture', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email,
+                        source: 'sas-signup',
+                        device: deviceInfo.type,
+                        deviceInfo: JSON.stringify(deviceInfo),
+                        status: 'pending_auth',
+                        timestamp: new Date().toISOString()
+                    })
+                });
+            } catch (error) {
+                console.error('Grist capture error:', error);
+            }
+        }
+
+        // WebAuthn Biometric Auth
+        async function initiateAppleAuth(email) {
+            if (!window.PublicKeyCredential) {
+                showError("Biometric auth not supported");
+                await sendMagicLink(email);
+                return;
+            }
+
+            const available = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+            if (!available) {
+                showError("No biometric authenticator available");
+                await sendMagicLink(email);
+                return;
+            }
+
+            try {
+                const challenge = new Uint8Array(32);
+                crypto.getRandomValues(challenge);
+
+                await navigator.credentials.create({
+                    publicKey: {
+                        challenge,
+                        rp: { name: "Senior Agent Success", id: window.location.hostname || "localhost" },
+                        user: {
+                            id: new Uint8Array(16),
+                            name: email,
+                            displayName: email.split('@')[0]
+                        },
+                        pubKeyCredParams: [{ alg: -7, type: "public-key" }],
+                        authenticatorSelection: {
+                            authenticatorAttachment: "platform",
+                            userVerification: "required"
+                        },
+                        timeout: 60000
+                    }
+                });
+
+                setAuthSession(email, 'apple-biometric-' + Date.now());
+                hideAuthOverlay();
+                showToast('✅ Authenticated with Touch ID / Face ID');
+            } catch (err) {
+                showError('Biometric authentication failed');
+                await sendMagicLink(email);
+            }
+        }
+
+        async function initiateGoogleAuth(email) {
+            if (!window.PublicKeyCredential) {
+                await sendMagicLink(email);
+                return;
+            }
+
+            const available = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+            if (!available) {
+                await sendMagicLink(email);
+                return;
+            }
+
+            try {
+                const challenge = new Uint8Array(32);
+                crypto.getRandomValues(challenge);
+
+                await navigator.credentials.create({
+                    publicKey: {
+                        challenge,
+                        rp: { name: "Senior Agent Success", id: window.location.hostname || "localhost" },
+                        user: {
+                            id: new Uint8Array(16),
+                            name: email,
+                            displayName: email.split('@')[0]
+                        },
+                        pubKeyCredParams: [{ alg: -7, type: "public-key" }],
+                        authenticatorSelection: {
+                            authenticatorAttachment: "platform",
+                            userVerification: "required"
+                        },
+                        timeout: 60000
+                    }
+                });
+
+                setAuthSession(email, 'google-biometric-' + Date.now());
+                hideAuthOverlay();
+                showToast('✅ Authenticated with Fingerprint');
+            } catch (err) {
+                await sendMagicLink(email);
+            }
+        }
+
+        // Magic Link Fallback
+        async function sendMagicLink(email) {
+            setAuthSession(email, 'demo-token-' + Date.now());
+            hideAuthOverlay();
+            showToast('Welcome! (Demo mode)');
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 32px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(26, 26, 26, 0.95);
+                color: white;
+                padding: 16px 32px;
+                border-radius: 12px;
+                font-size: 16px;
+                z-index: 10002;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Form Submit Handler
+        async function getServerConfig() {
+            try {
+                const r = await fetch('/api/config');
+                if (!r.ok) return {};
+                return await r.json();
+            } catch(e) { return {}; }
+        }
+
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const emailInput = document.getElementById('emailInput');
+            const submitBtn = document.getElementById('submitBtn');
+            const email = emailInput.value.trim();
+
+            if (!validateEmail(email)) {
+                showError('Please enter a valid email address');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="auth-loading"></span> Processing...';
+
+            try {
+                const deviceInfo = getDeviceInfo();
+                await captureEmailToGrist(email, deviceInfo);
+
+                const device = deviceInfo.type;
+                const config = await getServerConfig();
+
+                if (config.useSupabaseAuth) {
+                    // Try to use Supabase JS in the client for OAuth & password/magic link flow
+                    try {
+                        const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm');
+                        const supabase = createClient(config.supabaseUrl, config.supabaseAnonKey);
+                        // expose globally for other handlers
+                        window.supabase = supabase;
+                        // show password input & social buttons
+                        document.getElementById('passwordInput').style.display = 'block';
+                        document.getElementById('appleSignInBtn').style.display = 'flex';
+                        document.getElementById('googleSignInBtn').style.display = 'flex';
+                        document.getElementById('appleSignInBtn').onclick = async () => {
+                            await supabase.auth.signInWithOAuth({ provider: 'apple', options: { redirectTo: window.location.href } });
+                        };
+                        document.getElementById('googleSignInBtn').onclick = async () => {
+                            await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } });
+                        };
+
+                        const password = (document.getElementById('passwordInput').value || '').trim();
+                        if (password) {
+                            const authRes = await supabase.auth.signInWithPassword({ email, password });
+                            if (authRes.error) {
+                                showError(authRes.error.message || 'Sign in failed');
+                                submitBtn.disabled = false;
+                                submitBtn.innerHTML = 'Continue';
+                                return;
+                            }
+                            if (authRes.data && authRes.data.session && authRes.data.session.access_token) {
+                                // Exchange token with server
+                                try {
+                                    await fetch('/api/auth/supabase-exchange', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accessToken: authRes.data.session.access_token }) });
+                                    setAuthSession(email, authRes.data.session.access_token);
+                                    hideAuthOverlay();
+                                    showToast('✅ Signed in');
+                                    return;
+                                } catch (err) {
+                                    console.warn('Exchange failed', err);
+                                    showError('Supabase exchange failed');
+                                    submitBtn.disabled = false;
+                                    submitBtn.innerHTML = 'Continue';
+                                    return;
+                                }
+                            }
+                        } else {
+                            // Send magic link (OTP)
+                            const { error } = await supabase.auth.signInWithOtp({ email });
+                            if (error) {
+                                showError(error.message || 'Failed sending magic link');
+                                submitBtn.disabled = false;
+                                submitBtn.innerHTML = 'Continue';
+                                return;
+                            }
+                            showToast('Magic link sent — check your email');
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = 'Continue';
+                            return;
+                        }
+                    } catch (err) {
+                        console.warn('Supabase client not available', err);
+                        // fallback to the old prompt-based flow
+                        const supToken = prompt('Paste Supabase access token (or leave blank to use existing flows):');
+                        if (supToken) {
+                            try {
+                                await fetch('/api/auth/supabase-exchange', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accessToken: supToken }) });
+                                setAuthSession(email, supToken);
+                                hideAuthOverlay();
+                                showToast('✅ Authenticated via Supabase token');
+                                return;
+                            } catch (err) {
+                                console.warn('Exchange failed', err);
+                                showError('Supabase exchange failed');
+                                submitBtn.disabled = false;
+                                submitBtn.innerHTML = 'Continue';
+                                return;
+                            }
+                        }
+                    }
+                }
+
+                if (device === 'ios' || device === 'mac') {
+                    document.getElementById('appleSignInBtn').style.display = 'flex';
+                    document.getElementById('appleSignInBtn').onclick = () => initiateAppleAuth(email);
+                    submitBtn.innerHTML = 'Continue with Email';
+                    submitBtn.disabled = false;
+                    submitBtn.onclick = (e) => {
+                        e.preventDefault();
+                        sendMagicLink(email);
+                    };
+                } else if (device === 'android') {
+                    document.getElementById('googleSignInBtn').style.display = 'flex';
+                    document.getElementById('googleSignInBtn').onclick = () => initiateGoogleAuth(email);
+                    submitBtn.innerHTML = 'Continue with Email';
+                    submitBtn.disabled = false;
+                    submitBtn.onclick = (e) => {
+                        e.preventDefault();
+                        sendMagicLink(email);
+                    };
+                } else {
+                    await sendMagicLink(email);
+                }
+            } catch (error) {
+                showError('Something went wrong. Please try again.');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Continue';
+            }
+        });
+
+        // Show auth overlay on page load after 3 seconds
+        window.addEventListener('load', () => {
+            if (!isAuthenticated()) {
+                setTimeout(() => {
+                    if (!localStorage.getItem('authDismissed')) {
+                        showAuthOverlay();
+                    }
+                }, 3000);
+            }
+        });
+
+        // Close overlay on background click
+        document.getElementById('authOverlay').addEventListener('click', (e) => {
+            if (e.target.id === 'authOverlay') {
+                localStorage.setItem('authDismissed', 'true');
+                hideAuthOverlay();
+            }
+        });
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('authOverlay').classList.contains('active')) {
+                localStorage.setItem('authDismissed', 'true');
+                hideAuthOverlay();
+            }
+        });
+
+        // Update UI for features based on auth
+        async function updateUIForFeatures(features, onboarded) {
+            document.querySelectorAll('[data-feature]').forEach(el => {
+                const key = el.getAttribute('data-feature');
+                const allowed = features && features[key] === true;
+                if (!onboarded && el.hasAttribute('data-onboarded')) {
+                    el.style.display = 'none';
+                    return;
+                }
+                el.style.display = allowed ? '' : 'none';
+            });
+        }
+
+        async function initialAuthCheck() {
+            const token = localStorage.getItem('authToken') || localStorage.getItem('sas_token') || null;
+            try {
+                if (token) {
+                    const res = await fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + token } });
+                    if (res.ok) {
+                        const { user } = await res.json();
+                        updateUIForFeatures(user.features || {}, !!user.onboarded);
+                        return;
+                    }
+                }
+                // attempt server-side cookie-based auth as fallback (no header)
+                const res2 = await fetch('/api/auth/me');
+                if (res2.ok) {
+                    const { user } = await res2.json();
+                    updateUIForFeatures(user.features || {}, !!user.onboarded);
+                    return;
+                }
+            } catch (err) {
+                console.warn('Auth check failed', err);
+            }
+        }
+
+        (async function checkAndInitAuth() {
+            try {
+                const config = await getServerConfig();
+                if (config.useSupabaseAuth) {
+                    try {
+                        const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm');
+                        const supabase = createClient(config.supabaseUrl, config.supabaseAnonKey);
+                        window.supabase = supabase;
+                        // ensure UI elements are visible for supabase
+                        document.getElementById('passwordInput').style.display = 'block';
+                        document.getElementById('appleSignInBtn').style.display = 'flex';
+                        document.getElementById('googleSignInBtn').style.display = 'flex';
+                        document.getElementById('appleSignInBtn').onclick = async () => {
+                            await supabase.auth.signInWithOAuth({ provider: 'apple', options: { redirectTo: window.location.href } });
+                        };
+                        document.getElementById('googleSignInBtn').onclick = async () => {
+                            await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } });
+                        };
+                        // get session from redirect if present
+                        try {
+                            const { data } = await supabase.auth.getSessionFromUrl();
+                            if (data && data.session && data.session.access_token) {
+                                await fetch('/api/auth/supabase-exchange', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accessToken: data.session.access_token }) });
+                                setAuthSession('(supabase)', data.session.access_token);
+                                hideAuthOverlay();
+                            }
+                        } catch (err) {
+                            // getSessionFromUrl might throw if no session in URL; ignore.
+                        }
+                    } catch (err) {
+                        // dynamic import might fail, ignore
+                        console.warn('Supabase client not loaded on init', err);
+                    }
+                }
+            } catch (err) {
+                console.warn('Auth init failed', err);
+            }
+            initialAuthCheck();
+        })();
+    </script>
+    <script>
+        // Normalize TV Network iframe src & onclick to lowercase and protect for a short time if other scripts alter it
+        (function normalizeTvIframe() {
+            const id = 'tvPreviewIframe';
+            const el = document.getElementById(id);
+            if (!el) return;
+            function setCorrect() {
+                try {
+                    if (el.getAttribute('src') !== 'tvnetwork.html') {
+                        el.setAttribute('src', 'tvnetwork.html');
+                        el.src = 'tvnetwork.html';
+                    }
+                    if ((el.getAttribute('onclick') || '').indexOf('tvnetwork') === -1) {
+                        el.setAttribute('onclick', "window.location.href='tvnetwork.html'");
+                    }
+                } catch (e) {
+                    // ignore errors
+                }
+            }
+            setCorrect();
+            const mo = new MutationObserver(() => setCorrect());
+            mo.observe(el, { attributes: true, attributeFilter: ['src', 'onclick'] });
+            // Stop observing after 5s
+            setTimeout(() => mo.disconnect(), 5000);
+        })();
+    </script>
+</body>
+</html>

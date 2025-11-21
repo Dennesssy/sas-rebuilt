@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Real Estate Platform</title>
+
+    <style>
+        /* ============================================
+           GLOBAL DESIGN SYSTEM
+           ============================================ */
+        :root {
+            /* Core Colors - From Original Design */
+            --primary: #667eea;
+            --primary-dark: #764ba2;
+            --accent-pink: #f093fb;
+            --accent-red: #f5576c;
+            --accent-cyan: #4facfe;
+            --accent-bright: #00f2fe;
+            --admin-gold: #ffd700;
+
+            /* Semantic Colors */
+            --success: #27ae60;
+            --success-light: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --info: #3498db;
+
+            /* Neutrals */
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #0a0a0a;
+
+            /* Backgrounds */
+            --bg-primary: #0a0a0a;
+            --bg-surface: rgba(255, 255, 255, 0.05);
+            --bg-elevated: rgba(255, 255, 255, 0.08);
+
+            /* Text */
+            --text-primary: rgba(255, 255, 255, 0.95);
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-tertiary: rgba(255, 255, 255, 0.5);
+
+            /* Borders */
+            --border-light: rgba(255, 255, 255, 0.1);
+            --border-medium: rgba(255, 255, 255, 0.2);
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+
+            /* Border Radius */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+
+            /* Spacing */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background Effects */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark), var(--accent-pink), var(--accent-red), var(--accent-cyan), var(--accent-bright));
+            background-size: 300% 300%;
+            animation: gradientShift 15s ease infinite;
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 260px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border-light);
+            padding: var(--space-6);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: transform var(--transition-normal);
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-header {
+            margin-bottom: var(--space-8);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: var(--space-6);
+        }
+
+        .nav-section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-3);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            margin-bottom: var(--space-2);
+            cursor: pointer;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-left: 3px solid var(--primary);
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            font-size: 18px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+            padding: var(--space-6);
+            position: relative;
+            z-index: 10;
+            transition: margin-left var(--transition-normal);
+        }
+
+        .main-content.expanded {
+            margin-left: 0;
+        }
+
+        /* Header */
+        .page-header {
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-top: var(--space-2);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+        }
+
+        .knowledge-search {
+            display: flex;
+            gap: var(--space-3);
+            align-items: center;
+            margin-top: var(--space-3);
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .knowledge-search input {
+            flex: 1;
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            transition: all var(--transition-fast);
+        }
+
+        .knowledge-search input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+        }
+
+        .knowledge-search button {
+            padding: var(--space-3) var(--space-5);
+        }
+
+        .search-results {
+            margin-bottom: var(--space-6);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-5);
+            display: none;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .search-results.active {
+            display: flex;
+        }
+
+        .search-section {
+            border-top: 1px solid var(--border-light);
+            padding-top: var(--space-4);
+        }
+
+        .search-section:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .search-section h3 {
+            font-size: 1rem;
+            margin-bottom: var(--space-3);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .search-result-item {
+            padding: var(--space-3);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .search-result-item h4 {
+            margin-bottom: var(--space-2);
+        }
+
+        .search-meta {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            margin-top: var(--space-2);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+
+        .stat-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent-pink));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-slow);
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            background: var(--bg-elevated);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-4);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+
+        .stat-icon.success {
+            background: linear-gradient(135deg, var(--success), var(--success-light));
+        }
+
+        .stat-icon.warning {
+            background: linear-gradient(135deg, var(--warning), #f1c40f);
+        }
+
+        .stat-icon.danger {
+            background: linear-gradient(135deg, var(--danger), #c0392b);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: var(--space-2);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-3);
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: 0.875rem;
+            color: var(--success);
+        }
+
+        .stat-trend.negative {
+            color: var(--danger);
+        }
+
+        .trend-value {
+            font-weight: 600;
+        }
+
+        /* Charts */
+        .chart-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-6);
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .chart-options {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .chart-option {
+            padding: var(--space-2) var(--space-3);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--text-secondary);
+        }
+
+        .chart-option:hover,
+        .chart-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 100%;
+            gap: var(--space-2);
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--primary), var(--accent-cyan));
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+            min-height: 40px;
+        }
+
+        .chart-bar:hover {
+            filter: brightness(1.2);
+            transform: scaleY(1.05);
+        }
+
+        .chart-bar::after {
+            content: attr(data-value);
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .chart-bar:hover::after {
+            opacity: 1;
+        }
+
+        .chart-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: var(--space-4);
+        }
+
+        .chart-label {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            text-align: center;
+            flex: 1;
+        }
+
+        /* Data Table */
+        .table-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-5);
+        }
+
+        .table-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        .table-search {
+            padding: var(--space-2) var(--space-4);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            width: 250px;
+            transition: all var(--transition-fast);
+        }
+
+        .table-search:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .data-table thead {
+            background: var(--bg-elevated);
+        }
+
+        .data-table th {
+            padding: var(--space-4);
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border-light);
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.875rem;
+        }
+
+        .data-table tbody tr {
+            transition: background-color var(--transition-fast);
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--bg-elevated);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-md);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-success {
+            background: rgba(39, 174, 96, 0.2);
+            color: var(--success-light);
+        }
+
+        .badge-warning {
+            background: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--danger);
+        }
+
+        .badge-info {
+            background: rgba(52, 152, 219, 0.2);
+            color: var(--info);
+        }
+
+        .badge-neutral {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-5);
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left var(--transition-normal);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), var(--success-light));
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-medium);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-elevated);
+        }
+
+        .btn-sm {
+            padding: var(--space-2) var(--space-3);
+            font-size: 0.75rem;
+        }
+
+        /* Activity Feed */
+        .activity-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+        }
+
+        .activity-item {
+            display: flex;
+            gap: var(--space-4);
+            padding: var(--space-4);
+            border-left: 2px solid var(--border-light);
+            margin-left: var(--space-3);
+            position: relative;
+        }
+
+        .activity-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: var(--space-4);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--bg-primary);
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-elevated);
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: var(--space-1);
+        }
+
+        .activity-desc {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: var(--space-2);
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: var(--space-4);
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        /* Toggle Button */
+        .sidebar-toggle {
+            position: fixed;
+            top: var(--space-6);
+            left: var(--space-6);
+            z-index: 200;
+            width: 40px;
+            height: 40px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--bg-elevated);
+            transform: scale(1.05);
+        }
+
+        @media (min-width: 769px) {
+            .sidebar-toggle {
+                display: none;
+            }
+        }
+
+        /* Sales Pipeline Styles */
+        .pipeline-board {
+            display: flex;
+            gap: var(--space-4);
+            overflow-x: auto;
+            padding-bottom: var(--space-4);
+        }
+
+        .pipeline-column {
+            min-width: 320px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: var(--space-4);
+        }
+
+        .pipeline-header {
+            margin-bottom: var(--space-4);
+            padding: var(--space-3);
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+
+        .pipeline-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: var(--space-2);
+        }
+
+        .pipeline-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .deal-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-bottom: var(--space-3);
+            cursor: grab;
+            transition: all var(--transition-fast);
+        }
+
+        .deal-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .deal-card:active {
+            cursor: grabbing;
+        }
+
+        .deal-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+        }
+
+        .deal-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+        }
+
+        .deal-info h4 {
+            font-weight: 700;
+            font-size: 0.875rem;
+            margin-bottom: var(--space-1);
+        }
+
+        .deal-info p {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        .deal-value {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-2);
+        }
+
+        .deal-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .deal-probability {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .deal-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            margin-top: var(--space-2);
+            padding-top: var(--space-2);
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* Support Inbox Styles */
+        .support-container {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: var(--space-6);
+            height: calc(100vh - 200px);
+        }
+
+        .ticket-list {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ticket-filters {
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .ticket-search {
+            width: 100%;
+            padding: var(--space-3);
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            margin-bottom: var(--space-3);
+        }
+
+        .ticket-item {
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .ticket-item:hover {
+            background: var(--bg-elevated);
+        }
+
+        .ticket-item.active {
+            background: linear-gradient(90deg, var(--primary)/0.2, transparent);
+            border-left: 3px solid var(--primary);
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: between;
+            align-items: start;
+            margin-bottom: var(--space-2);
+        }
+
+        .ticket-subject {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: var(--space-1);
+        }
+
+        .ticket-customer {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .ticket-badges {
+            display: flex;
+            gap: var(--space-2);
+            margin-top: var(--space-2);
+        }
+
+        .ticket-detail {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .ticket-detail-header {
+            padding: var(--space-6);
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-elevated);
+        }
+
+        .ticket-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-6);
+        }
+
+        .message {
+            margin-bottom: var(--space-4);
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        .message.customer {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+
+        .message-content {
+            max-width: 70%;
+            background: var(--bg-elevated);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+        }
+
+        .message.customer .message-content {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+
+        .message-sender {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: var(--space-1);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            margin-top: var(--space-2);
+        }
+
+        .ticket-reply {
+            padding: var(--space-6);
+            border-top: 1px solid var(--border-light);
+            background: var(--bg-elevated);
+        }
+
+        .reply-textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: var(--space-3);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            resize: vertical;
+            margin-bottom: var(--space-3);
+        }
+
+        /* Directory Styles */
+        .directory-actions {
+            display: flex;
+            gap: var(--space-3);
+            margin-bottom: var(--space-6);
+        }
+
+        .directory-table {
+            width: 100%;
+        }
+
+        .directory-table th {
+            text-align: left;
+            padding: var(--space-3);
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border-medium);
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .directory-table th:hover {
+            color: var(--text-primary);
+            background: var(--bg-elevated);
+        }
+
+        .directory-table td {
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .directory-table tr:hover {
+            background: var(--bg-elevated);
+        }
+
+        .company-cell {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .company-name {
+            font-weight: 600;
+            margin-bottom: var(--space-1);
+        }
+
+        .company-website {
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        .company-website:hover {
+            text-decoration: underline;
+        }
+
+        .status-badge {
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: var(--success)/0.2;
+            color: var(--success);
+            border: 1px solid var(--success)/0.3;
+        }
+
+        .status-prospect {
+            background: var(--info)/0.2;
+            color: var(--info);
+            border: 1px solid var(--info)/0.3;
+        }
+
+        .status-inactive {
+            background: var(--gray-700)/0.2;
+            color: var(--gray-400);
+            border: 1px solid var(--gray-700)/0.3;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background -->
+    <div class="background"></div>
+
+    <!-- Sidebar Toggle (Mobile) -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">ADMIN</div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="#" class="nav-item active" onclick="showSection('dashboard', this)">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('analytics', this)">
+                    <span class="nav-icon">📈</span>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('agents', this)">
+                    <span class="nav-icon">👥</span>
+                    <span>Agents</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('properties', this)">
+                    <span class="nav-icon">🏠</span>
+                    <span>Properties</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Management</div>
+                <a href="#" class="nav-item" onclick="showSection('pipeline', this)">
+                    <span class="nav-icon">💰</span>
+                    <span>Sales Pipeline</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('support', this)">
+                    <span class="nav-icon">🎫</span>
+                    <span>Support Inbox</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('directory', this)">
+                    <span class="nav-icon">🏢</span>
+                    <span>Company Directory</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('transactions', this)">
+                    <span class="nav-icon">💳</span>
+                    <span>Transactions</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('users', this)">
+                    <span class="nav-icon">👤</span>
+                    <span>Users</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('reports', this)">
+                    <span class="nav-icon">📄</span>
+                    <span>Reports</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Settings</div>
+                <a href="#" class="nav-item" onclick="showSection('settings', this)">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('dashboard')">
+                    <span class="nav-icon">🏠</span>
+                    <span>Back to Home</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Page Header -->
+        <header class="page-header">
+            <div>
+                <h1 class="page-title">Dashboard Overview</h1>
+                <p class="page-subtitle">Real-time platform analytics and insights</p>
+                <form class="knowledge-search" id="knowledgeSearch" onsubmit="return false;">
+                    <input type="search" id="searchInput" placeholder="Search SurfSense &amp; BillionMail…"
+                        aria-label="Search knowledge" />
+                    <button class="btn btn-primary btn-sm" id="searchBtn">🔍 Search</button>
+                </form>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline btn-sm" id="setTokenBtn">🔑 Set API Token</button>
+                <button class="btn btn-outline btn-sm">
+                    📅 Last 30 Days
+                </button>
+                <button class="btn btn-primary btn-sm">
+                    ⬇️ Export Report
+                </button>
+            </div>
+        </header>
+
+        <div class="search-results" id="searchResults" hidden>
+            <div class="search-header">
+                <div class="table-title" id="searchSummary">Search Results</div>
+                <div class="search-meta" id="searchContext"></div>
+            </div>
+            <div class="search-section" id="surfSenseResults"></div>
+            <div class="search-section" id="billionMailResults"></div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-label">Total Users</div>
+                        <div class="stat-value" data-metric="totalAgents">0</div>
+                    </div>
+                    <div class="stat-icon">
+                        👥
+                    </div>
+                </div>
+                <div class="stat-trend">
+                    <span class="trend-value">↑ 12.5%</span>
+                    <span style="color: var(--text-tertiary)">vs last month</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-label">Remaining Slots</div>
+                        <div class="stat-value" data-metric="remainingSlots">0</div>
+                    </div>
+                    <div class="stat-icon info">
+                        🧭
+                    </div>
+                </div>
+                <div class="stat-trend">
+                    <span class="trend-value">—</span>
+                    <span style="color: var(--text-tertiary)">Directory capacity</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-label">Active Agents</div>
+                        <div class="stat-value" data-metric="activeAgents">0</div>
+                    </div>
+                    <div class="stat-icon success">
+                        🏘️
+                    </div>
+                </div>
+                <div class="stat-trend">
+                    <span class="trend-value">↑ 5.3%</span>
+                    <span style="color: var(--text-tertiary)">vs last month</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-label">Leads (30 Days)</div>
+                        <div class="stat-value" data-metric="newLeads30Days">0</div>
+                    </div>
+                    <div class="stat-icon warning">
+                        💰
+                    </div>
+                </div>
+                <div class="stat-trend">
+                    <span class="trend-value">↑ 8.2%</span>
+                    <span style="color: var(--text-tertiary)">vs last month</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-label">Total Leads</div>
+                        <div class="stat-value" data-metric="totalLeads">0</div>
+                    </div>
+                    <div class="stat-icon danger">
+                        📋
+                    </div>
+                </div>
+                <div class="stat-trend negative">
+                    <span class="trend-value">↓ 2.1%</span>
+                    <span style="color: var(--text-tertiary)">vs last month</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue Chart -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <h2 class="chart-title">Revenue Overview</h2>
+                <div class="chart-options">
+                    <button class="chart-option active">Week</button>
+                    <button class="chart-option">Month</button>
+                    <button class="chart-option">Year</button>
+                </div>
+            </div>
+            <div class="chart-container">
+                <div class="bar-chart">
+                    <div class="chart-bar" data-height="65%" data-value="$12.4K"></div>
+                    <div class="chart-bar" data-height="80%" data-value="$15.2K"></div>
+                    <div class="chart-bar" data-height="55%" data-value="$10.8K"></div>
+                    <div class="chart-bar" data-height="90%" data-value="$18.9K"></div>
+                    <div class="chart-bar" data-height="70%" data-value="$14.1K"></div>
+                    <div class="chart-bar" data-height="85%" data-value="$17.5K"></div>
+                    <div class="chart-bar" data-height="95%" data-value="$19.8K"></div>
+                </div>
+            </div>
+            <div class="chart-labels">
+                <div class="chart-label">Mon</div>
+                <div class="chart-label">Tue</div>
+                <div class="chart-label">Wed</div>
+                <div class="chart-label">Thu</div>
+                <div class="chart-label">Fri</div>
+                <div class="chart-label">Sat</div>
+                <div class="chart-label">Sun</div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="table-card">
+            <div class="table-header">
+                <h2 class="table-title">Recent Transactions</h2>
+                <div class="table-actions">
+                    <input type="text" class="table-search" placeholder="Search transactions...">
+                    <button class="btn btn-outline btn-sm">Filter</button>
+                </div>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Client</th>
+                        <th>Property</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#TXN-001</td>
+                        <td>John Smith</td>
+                        <td>Luxury Condo, SF</td>
+                        <td>$2,450,000</td>
+                        <td><span class="badge badge-success">Completed</span></td>
+                        <td>2024-10-28</td>
+                        <td><button class="btn btn-outline btn-sm">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>#TXN-002</td>
+                        <td>Sarah Johnson</td>
+                        <td>Beach House, Malibu</td>
+                        <td>$1,890,000</td>
+                        <td><span class="badge badge-warning">Pending</span></td>
+                        <td>2024-10-27</td>
+                        <td><button class="btn btn-outline btn-sm">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>#TXN-003</td>
+                        <td>Mike Davis</td>
+                        <td>Penthouse, NYC</td>
+                        <td>$3,200,000</td>
+                        <td><span class="badge badge-success">Completed</span></td>
+                        <td>2024-10-26</td>
+                        <td><button class="btn btn-outline btn-sm">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>#TXN-004</td>
+                        <td>Emma Wilson</td>
+                        <td>Suburban Home, Austin</td>
+                        <td>$980,000</td>
+                        <td><span class="badge badge-danger">Failed</span></td>
+                        <td>2024-10-25</td>
+                        <td><button class="btn btn-outline btn-sm">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>#TXN-005</td>
+                        <td>Robert Brown</td>
+                        <td>Commercial Space, LA</td>
+                        <td>$5,500,000</td>
+                        <td><span class="badge badge-info">In Review</span></td>
+                        <td>2024-10-24</td>
+                        <td><button class="btn btn-outline btn-sm">View</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="activity-card">
+            <h2 class="table-title" style="margin-bottom: var(--space-6);">Recent Activity</h2>
+
+            <div class="activity-item">
+                <div class="activity-icon">👤</div>
+                <div class="activity-content">
+                    <div class="activity-title">New Agent Registration</div>
+                    <div class="activity-desc">Lisa Martinez joined as a Luxury Properties specialist</div>
+                    <div class="activity-time">2 hours ago</div>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon">🏠</div>
+                <div class="activity-content">
+                    <div class="activity-title">Property Listed</div>
+                    <div class="activity-desc">New luxury condo added in San Francisco</div>
+                    <div class="activity-time">5 hours ago</div>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon">💳</div>
+                <div class="activity-content">
+                    <div class="activity-title">Transaction Completed</div>
+                    <div class="activity-desc">$2.45M sale closed by John Smith</div>
+                    <div class="activity-time">1 day ago</div>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon">📊</div>
+                <div class="activity-content">
+                    <div class="activity-title">Monthly Report Generated</div>
+                    <div class="activity-desc">October performance summary is ready</div>
+                    <div class="activity-time">2 days ago</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/assets/js/sas-rebuilt-admin-dashboard.js" defer></script>
+    const range = end - start;
+    const increment = range / (duration / 16);
+    let current = start;
+
+    const timer = setInterval(() => {
+    current += increment;
+    if (current >= end) {
+    element.textContent = end.toLocaleString();
+    clearInterval(timer);
+    } else {
+    element.textContent = Math.floor(current).toLocaleString();
+    }
+    }, 16);
+    }
+
+    // Initialize stat counters
+    document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-metric]').forEach(element => {
+    const current = parseInt(element.textContent) || 0;
+    animateValue(element, 0, current, 2000);
+    });
+
+    // Chart options functionality
+    document.querySelectorAll('.chart-option').forEach(option => {
+    option.addEventListener('click', () => {
+    document.querySelectorAll('.chart-option').forEach(o => o.classList.remove('active'));
+    option.classList.add('active');
+    });
+
+    // Wire admin token button
+    const tokenBtn = document.getElementById('setTokenBtn');
+    if (tokenBtn) {
+    tokenBtn.addEventListener('click', () => {
+    const current = localStorage.getItem('sas_token') || '';
+    const token = prompt('Paste your API token (JWT) for admin calls:', current);
+    if (token) {
+    localStorage.setItem('sas_token', token);
+    checkAuthAndLoad();
+    }
+    });
+    }
+
+    // Attempt to verify auth and load admin data
+    checkAuthAndLoad();
+    });
+
+    // Auth helpers
+    async function checkAuthAndLoad() {
+    const token = localStorage.getItem('sas_token');
+    if (!token) {
+    renderAuthRequired('Not authenticated — please set an API token.');
+    return;
+    }
+
+    try {
+    const res = await fetch('/api/auth/me', {
+    headers: { 'Authorization': 'Bearer ' + token }
+    });
+    if (!res.ok) throw new Error('Unauthorized');
+    const data = await res.json();
+    // Basic role check
+    if (!data.user || (data.user.role !== 'admin' && data.user.role !== 'agent')) {
+    renderAuthRequired('Access restricted to admins/agents.');
+    return;
+    }
+    // Load admin overview
+    fetchAdminOverview(token);
+    } catch (err) {
+    console.warn('Auth check failed', err);
+    renderAuthRequired('Failed to authenticate — ensure a valid token is set.');
+    }
+    }
+
+    function renderAuthRequired(message) {
+    const mainContent = document.getElementById('mainContent');
+    mainContent.innerHTML = `\n <div style="padding: 4rem; text-align: center;">\n <h2 style="font-size: 1.5rem;">
+            ${message}</h2>\n <p style="margin-top: 1rem; color: var(--text-tertiary)">Use the 'Set API Token' button to
+            provide a JWT token for admin access.</p>\n </div>`;
+    }
+
+    async function fetchAdminOverview(token) {
+    try {
+    const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
+    const res = await fetch('/api/admin/overview', { headers });
+    if (!res.ok) throw new Error('Failed to load overview');
+    const payload = await res.json();
+    const metrics = payload.metrics || {};
+    // Map metrics to data-metric attributes
+    const totalAgentsEl = document.querySelector('[data-metric="totalAgents"]');
+    const activeAgentsEl = document.querySelector('[data-metric="activeAgents"]');
+    const newLeads30DaysEl = document.querySelector('[data-metric="newLeads30Days"]');
+    const totalLeadsEl = document.querySelector('[data-metric="totalLeads"]');
+    if (totalAgentsEl) totalAgentsEl.textContent = metrics.totalAgents || 0;
+    if (activeAgentsEl) activeAgentsEl.textContent = metrics.activeAgents || 0;
+    if (newLeads30DaysEl) newLeads30DaysEl.textContent = metrics.newLeads30Days || 0;
+    if (totalLeadsEl) totalLeadsEl.textContent = metrics.totalLeads || 0;
+    const remainingSlotsEl = document.querySelector('[data-metric="remainingSlots"]');
+    if (remainingSlotsEl) remainingSlotsEl.textContent = metrics.remainingSlots || 0;
+    // Animate with new values
+    document.querySelectorAll('[data-metric]').forEach(element => {
+    const val = parseInt(element.textContent) || 0;
+    animateValue(element, 0, val, 1200);
+    });
+    // Add a button to load leads
+    const metricsEl = document.querySelector('.dashboard-metrics') || document.body;
+    if (!document.getElementById('loadLeadsBtn')) {
+    const btn = document.createElement('button');
+    btn.id = 'loadLeadsBtn';
+    btn.className = 'btn btn-sm btn-primary';
+    btn.textContent = 'Load Leads';
+    btn.addEventListener('click', () => fetchAdminLeads(token));
+    metricsEl.appendChild(btn);
+    }
+    } catch (err) {
+    console.warn('Failed to fetch admin overview', err);
+    }
+    }
+
+    async function fetchAdminLeads(token) {
+    try {
+    const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
+    const res = await fetch('/api/admin/leads', { headers });
+    if (!res.ok) throw new Error('Failed to load leads');
+    const leads = await res.json();
+    renderAdminLeads(leads, token);
+    } catch (err) {
+    console.warn('Failed to fetch admin leads', err);
+    alert('Unable to load leads: ' + (err.message || err));
+    }
+    }
+
+    function renderAdminLeads(leads, token) {
+    const mainContent = document.getElementById('mainContent');
+    const container = document.createElement('div');
+    container.id = 'adminLeadsContainer';
+    container.innerHTML = `
+    <div class="page-header">
+        <h2>Leads</h2>
+    </div>
+    <div class="leads-list"></div>
+    `;
+    const list = container.querySelector('.leads-list');
+    if (!leads || !leads.length) {
+    list.innerHTML = '<p>No leads found.</p>';
+    } else {
+    const table = document.createElement('table');
+    table.className = 'leads-table';
+    const header = document.createElement('tr');
+    header.innerHTML = '<th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Area</th>
+    <th>Status</th>
+    <th>Action</th>';
+    table.appendChild(header);
+    leads.forEach(lead => {
+    const tr = document.createElement('tr');
+    const name = (lead.ContactFirstName || lead.firstName || lead.ContactName) + ' ' + (lead.ContactLastName ||
+    lead.lastName || '');
+    tr.innerHTML = `<td>${lead.id}</td>
+    <td>${name}</td>
+    <td>${lead.ContactEmail || lead.Email || ''}</td>
+    <td>${lead.ServiceArea || ''}</td>
+    <td>${lead.Status || ''}</td>
+    <td></td>`;
+    const actionTd = tr.querySelector('td:last-child');
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-xs';
+    btn.textContent = 'Send Sequence';
+    btn.addEventListener('click', async () => {
+    try {
+    const body = { leadIds: [String(lead.id)], workflowType: 'lead_followup' };
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    const resp = await fetch('/api/admin/automation/send-lead-sequence', { method: 'POST', headers, body:
+    JSON.stringify(body) });
+    if (!resp.ok) throw new Error('Failed to start workflow');
+    const payload = await resp.json();
+    alert('Workflow started: ' + (payload.data?.workflowId || 'unknown'));
+    } catch (err) {
+    console.warn('Send sequence failed', err);
+    alert('Send sequence failed: ' + (err.message || err));
+    }
+    });
+    actionTd.appendChild(btn);
+    table.appendChild(tr);
+    });
+    list.appendChild(table);
+    }
+    mainContent.innerHTML = '';
+    mainContent.appendChild(container);
+    }
+    });
+
+    // Toggle sidebar on mobile
+    function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('mainContent');
+
+    sidebar.classList.toggle('collapsed');
+    mainContent.classList.toggle('expanded');
+    }
+
+    // Show section (placeholder for navigation)
+    function showSection(section, el) {
+    document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.remove('active');
+    });
+    if (el && el.classList) {
+    el.classList.add('active');
+    }
+
+    const mainContent = document.getElementById('mainContent');
+
+    // Clear current content
+    mainContent.innerHTML = '';
+
+    switch(section) {
+    case 'pipeline':
+    renderSalesPipeline(mainContent);
+    break;
+    case 'support':
+    renderSupportInbox(mainContent);
+    break;
+    case 'directory':
+    renderDirectory(mainContent);
+    break;
+    case 'dashboard':
+    // Reload the default dashboard
+    location.reload();
+    break;
+    default:
+    mainContent.innerHTML = `
+    <div class="page-header">
+        <h1 class="page-title">${section.charAt(0).toUpperCase() + section.slice(1)}</h1>
+        <p class="page-subtitle">Coming soon...</p>
+    </div>
+    `;
+    }
+    }
+
+    // Sales Pipeline Implementation
+    function renderSalesPipeline(container) {
+    const deals = [
+    {
+    id: 1,
+    title: 'Enterprise CRM Deal',
+    company: 'Acme Corp',
+    value: 125000,
+    probability: 90,
+    stage: 'negotiation',
+    contact: 'Sarah Johnson',
+    avatar: 'https://picsum.photos/seed/sarah/100',
+    closeDate: '2025-11-15',
+    lastActivity: '2 hours ago'
+    },
+    {
+    id: 2,
+    title: 'Marketing Suite',
+    company: 'TechStart Inc',
+    value: 78000,
+    probability: 60,
+    stage: 'proposal',
+    contact: 'Mike Chen',
+    avatar: 'https://picsum.photos/seed/mike/100',
+    closeDate: '2025-11-30',
+    lastActivity: '1 day ago'
+    },
+    {
+    id: 3,
+    title: 'Sales Training',
+    company: 'Growth Co',
+    value: 45000,
+    probability: 40,
+    stage: 'qualification',
+    contact: 'Emma Wilson',
+    avatar: 'https://picsum.photos/seed/emma/100',
+    closeDate: '2025-12-15',
+    lastActivity: '3 days ago'
+    },
+    {
+    id: 4,
+    title: 'Website Redesign',
+    company: 'Innovate LLC',
+    value: 92000,
+    probability: 25,
+    stage: 'prospecting',
+    contact: 'David Lee',
+    avatar: 'https://picsum.photos/seed/david/100',
+    closeDate: '2026-01-20',
+    lastActivity: '1 week ago'
+    },
+    {
+    id: 5,
+    title: 'Cloud Infrastructure',
+    company: 'MegaCorp',
+    value: 250000,
+    probability: 100,
+    stage: 'won',
+    contact: 'Jessica Brown',
+    avatar: 'https://picsum.photos/seed/jessica/100',
+    closeDate: '2025-10-25',
+    lastActivity: '2 days ago'
+    }
+    ];
+
+    const stages = {
+    prospecting: { title: 'Prospecting', color: 'from-blue-500 to-cyan-500' },
+    qualification: { title: 'Qualification', color: 'from-purple-500 to-pink-500' },
+    proposal: { title: 'Proposal', color: 'from-yellow-500 to-orange-500' },
+    negotiation: { title: 'Negotiation', color: 'from-orange-500 to-red-500' },
+    won: { title: 'Closed Won', color: 'from-green-500 to-emerald-500' }
+    };
+
+    let html = `
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Sales Pipeline</h1>
+            <p class="page-subtitle">Drag and drop deals between stages</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline btn-sm">📊 Pipeline Report</button>
+            <button class="btn btn-primary btn-sm">+ New Deal</button>
+        </div>
+    </header>
+
+    <div class="stats-grid" style="margin-bottom: var(--space-6);">
+        <div class="stat-card">
+            <div class="stat-label">Total Pipeline</div>
+            <div class="stat-value">$590K</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Weighted Value</div>
+            <div class="stat-value"
+                style="background: linear-gradient(135deg, var(--success), var(--success-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                $363K</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Active Deals</div>
+            <div class="stat-value"
+                style="background: linear-gradient(135deg, var(--primary), var(--accent-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                5</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Avg Deal Size</div>
+            <div class="stat-value">$118K</div>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <div class="pipeline-board">
+            `;
+
+            Object.keys(stages).forEach(stageKey => {
+            const stage = stages[stageKey];
+            const stageDeals = deals.filter(d => d.stage === stageKey);
+            const totalValue = stageDeals.reduce((sum, d) => sum + d.value, 0);
+
+            html += `
+            <div class="pipeline-column">
+                <div class="pipeline-header"
+                    style="background: linear-gradient(135deg, ${stage.color.replace('from-', '').replace(' to-', ', ')});">
+                    <div class="pipeline-title">${stage.title}</div>
+                    <div class="pipeline-stats">
+                        <span>${stageDeals.length} deals</span>
+                        <span>$${(totalValue / 1000).toFixed(0)}K</span>
+                    </div>
+                </div>
+                <div class="pipeline-deals">
+                    `;
+
+                    stageDeals.forEach(deal => {
+                    const probColor = deal.probability >= 75 ? 'var(--success)' :
+                    deal.probability >= 50 ? 'var(--warning)' :
+                    deal.probability >= 25 ? 'var(--accent-red)' :
+                    'var(--danger)';
+
+                    html += `
+                    <div class="deal-card" draggable="true" data-deal-id="${deal.id}">
+                        <div class="deal-header">
+                            <img src="${deal.avatar}" alt="${deal.contact}" class="deal-avatar">
+                            <div class="deal-info">
+                                <h4>${deal.title}</h4>
+                                <p>${deal.company}</p>
+                            </div>
+                        </div>
+                        <div class="deal-value">
+                            <span class="deal-amount">$${(deal.value / 1000).toFixed(0)}K</span>
+                            <span class="deal-probability" style="color: ${probColor};">${deal.probability}%</span>
+                        </div>
+                        <div class="deal-meta">
+                            <span>📅 ${new Date(deal.closeDate).toLocaleDateString()}</span>
+                            <span>${deal.lastActivity}</span>
+                        </div>
+                    </div>
+                    `;
+                    });
+
+                    html += `
+                </div>
+            </div>
+            `;
+            });
+
+            html += `
+        </div>
+    </div>
+    `;
+
+    container.innerHTML = html;
+
+    // Add drag and drop functionality
+    initDragAndDrop();
+    }
+
+    function initDragAndDrop() {
+    let draggedElement = null;
+
+    document.querySelectorAll('.deal-card').forEach(card => {
+    card.addEventListener('dragstart', function(e) {
+    draggedElement = this;
+    this.style.opacity = '0.5';
+    });
+
+    card.addEventListener('dragend', function() {
+    this.style.opacity = '1';
+    });
+    });
+
+    document.querySelectorAll('.pipeline-column').forEach(column => {
+    column.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    this.style.background = 'rgba(102, 126, 234, 0.1)';
+    });
+
+    column.addEventListener('dragleave', function() {
+    this.style.background = '';
+    });
+
+    column.addEventListener('drop', function(e) {
+    e.preventDefault();
+    this.style.background = '';
+    if (draggedElement) {
+    const dealsContainer = this.querySelector('.pipeline-deals');
+    dealsContainer.appendChild(draggedElement);
+    }
+    });
+    });
+    }
+
+    // Support Inbox Implementation
+    function renderSupportInbox(container) {
+    const tickets = [
+    {
+    id: 'TKT-001',
+    subject: 'Cannot access dashboard',
+    customer: 'John Smith',
+    email: 'john@example.com',
+    status: 'Open',
+    priority: 'High',
+    category: 'Technical',
+    avatar: 'https://picsum.photos/seed/john1/100',
+    messages: [
+    { sender: 'John Smith', content: 'I have been trying to log in for the past hour but keep getting redirected to a
+    blank page.', time: '10:30 AM', isCustomer: true },
+    { sender: 'Support Agent', content: 'Hi John, I am looking into this right now. Can you tell me which browser you
+    are using?', time: '11:15 AM', isCustomer: false },
+    { sender: 'John Smith', content: 'I am using Chrome on Mac. Just cleared the cache but still having the same
+    issue.', time: '2:20 PM', isCustomer: true }
+    ]
+    },
+    {
+    id: 'TKT-002',
+    subject: 'Question about premium features',
+    customer: 'Emily Davis',
+    email: 'emily@startup.com',
+    status: 'Pending',
+    priority: 'Medium',
+    category: 'General',
+    avatar: 'https://picsum.photos/seed/emily1/100',
+    messages: [
+    { sender: 'Emily Davis', content: 'Hi, I am considering upgrading to the premium plan. Can you explain what
+    additional features I would get?', time: '9:15 AM', isCustomer: true },
+    { sender: 'Support Agent', content: 'Great question! I will send you our feature comparison document.', time: '9:45
+    AM', isCustomer: false }
+    ]
+    },
+    {
+    id: 'TKT-003',
+    subject: 'Incorrect charge on account',
+    customer: 'Robert Wilson',
+    email: 'robert@company.com',
+    status: 'New',
+    priority: 'Urgent',
+    category: 'Billing',
+    avatar: 'https://picsum.photos/seed/robert1/100',
+    messages: [
+    { sender: 'Robert Wilson', content: 'I was charged twice for this month subscription. Please refund the duplicate
+    charge immediately.', time: '3:00 PM', isCustomer: true }
+    ]
+    }
+    ];
+
+    let selectedTicket = tickets[0];
+
+    const statusColors = {
+    'New': 'background: linear-gradient(135deg, #8b5cf6, #ec4899); color: white;',
+    'Open': 'background: linear-gradient(135deg, #3b82f6, #06b6d4); color: white;',
+    'Pending': 'background: linear-gradient(135deg, #f59e0b, #eab308); color: white;',
+    'Resolved': 'background: linear-gradient(135deg, #10b981, #059669); color: white;'
+    };
+
+    const priorityColors = {
+    'Low': 'background: var(--gray-700)/0.3; color: var(--gray-300);',
+    'Medium': 'background: var(--info)/0.3; color: var(--info);',
+    'High': 'background: var(--warning)/0.3; color: var(--warning);',
+    'Urgent': 'background: var(--danger)/0.3; color: var(--danger);'
+    };
+
+    let html = `
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Support Inbox</h1>
+            <p class="page-subtitle">Manage customer support tickets</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-primary btn-sm">+ New Ticket</button>
+        </div>
+    </header>
+
+    <div class="stats-grid" style="margin-bottom: var(--space-6);">
+        <div class="stat-card">
+            <div class="stat-label">New</div>
+            <div class="stat-value" style="color: var(--accent-pink);">1</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Open</div>
+            <div class="stat-value" style="color: var(--accent-cyan);">1</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value" style="color: var(--warning);">1</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Resolved</div>
+            <div class="stat-value" style="color: var(--success);">0</div>
+        </div>
+    </div>
+
+    <div class="support-container">
+        <div class="ticket-list">
+            <div class="ticket-filters">
+                <input type="search" class="ticket-search" placeholder="Search tickets...">
+                <select class="ticket-search" style="margin-bottom: var(--space-2);">
+                    <option>All Status</option>
+                    <option>New</option>
+                    <option>Open</option>
+                    <option>Pending</option>
+                    <option>Resolved</option>
+                </select>
+                <select class="ticket-search">
+                    <option>All Priority</option>
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                    <option>Urgent</option>
+                </select>
+            </div>
+            <div style="flex: 1; overflow-y: auto;">
+                `;
+
+                tickets.forEach((ticket, index) => {
+                html += `
+                <div class="ticket-item ${index === 0 ? 'active' : ''}" onclick="selectTicket(${index})">
+                    <div class="ticket-subject">${ticket.subject}</div>
+                    <div class="ticket-customer">${ticket.customer}</div>
+                    <div class="ticket-badges">
+                        <span class="badge"
+                            style="${statusColors[ticket.status]} padding: 4px 12px; border-radius: 12px; font-size: 0.75rem;">${ticket.status}</span>
+                        <span class="badge"
+                            style="${priorityColors[ticket.priority]} padding: 4px 12px; border-radius: 12px; font-size: 0.75rem;">${ticket.priority}</span>
+                    </div>
+                </div>
+                `;
+                });
+
+                html += `
+            </div>
+        </div>
+
+        <div class="ticket-detail" id="ticketDetail">
+            <div class="ticket-detail-header">
+                <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-2);">
+                    ${selectedTicket.subject}</h2>
+                <div
+                    style="display: flex; gap: var(--space-4); color: var(--text-secondary); font-size: 0.875rem; margin-bottom: var(--space-4);">
+                    <span>Ticket: ${selectedTicket.id}</span>
+                    <span>•</span>
+                    <span>Customer: ${selectedTicket.customer}</span>
+                </div>
+                <div style="display: flex; gap: var(--space-3);">
+                    <select
+                        style="padding: var(--space-2) var(--space-3); background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); color: var(--text-primary);">
+                        <option>${selectedTicket.status}</option>
+                        <option>New</option>
+                        <option>Open</option>
+                        <option>Pending</option>
+                        <option>Resolved</option>
+                        <option>Closed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="ticket-messages">
+                `;
+
+                selectedTicket.messages.forEach(msg => {
+                html += `
+                <div class="message ${msg.isCustomer ? 'customer' : ''}">
+                    <img src="${selectedTicket.avatar}" alt="${msg.sender}" class="message-avatar">
+                    <div class="message-content">
+                        <div class="message-sender">${msg.sender}</div>
+                        <p>${msg.content}</p>
+                        <div class="message-time">${msg.time}</div>
+                    </div>
+                </div>
+                `;
+                });
+
+                html += `
+            </div>
+
+            <div class="ticket-reply">
+                <textarea class="reply-textarea" placeholder="Type your reply..."></textarea>
+                <div style="display: flex; justify-content: flex-end; gap: var(--space-3);">
+                    <button class="btn btn-outline">📎 Attach</button>
+                    <button class="btn btn-primary">Send Reply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    `;
+
+    container.innerHTML = html;
+    }
+
+    function selectTicket(index) {
+    const items = document.querySelectorAll('.ticket-item');
+    items.forEach(item => item.classList.remove('active'));
+    const item = items[index];
+    if (item) item.classList.add('active');
+    }
+
+    // Company Directory Implementation
+    function renderDirectory(container) {
+    const companies = [
+    { id: 1, name: 'Acme Corporation', industry: 'Technology', employees: 2500, revenue: '$150M', location: 'San
+    Francisco, CA', website: 'acme.com', status: 'Active', contact: 'John Smith', email: 'john@acme.com', phone:
+    '555-0101' },
+    { id: 2, name: 'TechStart Inc', industry: 'Software', employees: 150, revenue: '$8M', location: 'Austin, TX',
+    website: 'techstart.io', status: 'Prospect', contact: 'Sarah Johnson', email: 'sarah@techstart.io', phone:
+    '555-0102' },
+    { id: 3, name: 'Global Innovations', industry: 'Manufacturing', employees: 5000, revenue: '$500M', location:
+    'Chicago, IL', website: 'globalinnovations.com', status: 'Active', contact: 'Mike Chen', email:
+    'mike@globalinnovations.com', phone: '555-0103' },
+    { id: 4, name: 'Digital Solutions LLC', industry: 'Consulting', employees: 75, revenue: '$5M', location: 'New York,
+    NY', website: 'digitalsolutions.com', status: 'Inactive', contact: 'Lisa Anderson', email:
+    'lisa@digitalsolutions.com', phone: '555-0104' },
+    { id: 5, name: 'Green Energy Corp', industry: 'Energy', employees: 1200, revenue: '$75M', location: 'Seattle, WA',
+    website: 'greenenergy.com', status: 'Active', contact: 'David Martinez', email: 'david@greenenergy.com', phone:
+    '555-0105' }
+    ];
+
+    let html = `
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Company Directory</h1>
+            <p class="page-subtitle">Manage your company accounts</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline btn-sm">📤 Export CSV</button>
+            <button class="btn btn-outline btn-sm" onclick="openImportModal()">📥 Import CSV</button>
+            <button class="btn btn-primary btn-sm">+ Add Company</button>
+        </div>
+    </header>
+
+    <div class="stats-grid" style="margin-bottom: var(--space-6);">
+        <div class="stat-card">
+            <div class="stat-label">Total Companies</div>
+            <div class="stat-value">5</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Active</div>
+            <div class="stat-value" style="color: var(--success);">3</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Prospects</div>
+            <div class="stat-value" style="color: var(--info);">1</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Inactive</div>
+            <div class="stat-value" style="color: var(--gray-400);">1</div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-header">
+            <input type="search" class="table-search" placeholder="Search companies..." style="max-width: 400px;">
+            <div style="display: flex; gap: var(--space-3);">
+                <select
+                    style="padding: var(--space-2) var(--space-3); background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); color: var(--text-primary);">
+                    <option>All Status</option>
+                    <option>Active</option>
+                    <option>Prospect</option>
+                    <option>Inactive</option>
+                </select>
+            </div>
+        </div>
+
+        <table class="directory-table">
+            <thead>
+                <tr>
+                    <th><input type="checkbox"></th>
+                    <th>Company ↕</th>
+                    <th>Industry ↕</th>
+                    <th>Location</th>
+                    <th>Employees ↕</th>
+                    <th>Revenue</th>
+                    <th>Status</th>
+                    <th>Contact</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                `;
+
+                companies.forEach(company => {
+                const statusClass = company.status === 'Active' ? 'status-active' :
+                company.status === 'Prospect' ? 'status-prospect' :
+                'status-inactive';
+
+                html += `
+                <tr>
+                    <td><input type="checkbox"></td>
+                    <td>
+                        <div class="company-cell">
+                            <div class="company-name">${company.name}</div>
+                            <a href="https://${company.website}" target="_blank"
+                                class="company-website">${company.website}</a>
+                        </div>
+                    </td>
+                    <td>${company.industry}</td>
+                    <td style="color: var(--text-secondary);">${company.location}</td>
+                    <td>${company.employees.toLocaleString()}</td>
+                    <td>${company.revenue}</td>
+                    <td><span class="status-badge ${statusClass}">${company.status}</span></td>
+                    <td>
+                        <div style="font-weight: 600; font-size: 0.875rem;">${company.contact}</div>
+                        <div style="font-size: 0.75rem; color: var(--text-tertiary);">${company.email}</div>
+                    </td>
+                    <td>
+                        <button class="btn btn-outline btn-sm">View</button>
+                    </td>
+                </tr>
+                `;
+                });
+
+                html += `
+            </tbody>
+        </table>
+    </div>
+    `;
+
+    container.innerHTML = html;
+    }
+
+    // CSV Import Modal and Logic
+    function openImportModal() {
+    document.getElementById('importModal').style.display = 'flex';
+    }
+
+    function closeImportModal() {
+    document.getElementById('importModal').style.display = 'none';
+    document.getElementById('csvFileInput').value = '';
+    document.getElementById('importResults').style.display = 'none';
+    document.getElementById('importProgress').style.display = 'none';
+    }
+
+    async function handleCSVImport() {
+    const fileInput = document.getElementById('csvFileInput');
+    const file = fileInput.files[0];
+
+    if (!file) {
+    alert('Please select a CSV file');
+    return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    // Show progress
+    document.getElementById('importProgress').style.display = 'block';
+    document.getElementById('importResults').style.display = 'none';
+
+    try {
+    const response = await fetch('http://localhost:3001/api/import/users', {
+    method: 'POST',
+    headers: {
+    'Authorization': `Bearer ${localStorage.getItem('token')}`
+    },
+    body: formData
+    });
+
+    const result = await response.json();
+
+    // Hide progress
+    document.getElementById('importProgress').style.display = 'none';
+
+    if (response.ok && result.success) {
+    // Show success results
+    document.getElementById('importResults').style.display = 'block';
+    document.getElementById('importResults').innerHTML = `
+    <div
+        style="padding: 20px; background: rgba(39, 174, 96, 0.1); border: 1px solid rgba(39, 174, 96, 0.3); border-radius: 12px;">
+        <h3 style="color: var(--success); margin-bottom: 15px;">✅ Import Successful</h3>
+        <p><strong>Total rows:</strong> ${result.results.total}</p>
+        <p><strong>Imported:</strong> ${result.results.imported}</p>
+        <p><strong>Skipped:</strong> ${result.results.skipped}</p>
+        ${result.defaultPassword ? `<p
+            style="margin-top: 15px; padding: 10px; background: rgba(255, 255, 255, 0.05); border-radius: 8px;">
+            <strong>Default Password:</strong> ${result.defaultPassword}<br><small
+                style="color: var(--text-tertiary);">Make sure to inform users to change their password</small></p>` :
+        ''}
+        ${result.results.errors.length > 0 ? `
+        <details style="margin-top: 15px;">
+            <summary style="cursor: pointer; font-weight: 600; margin-bottom: 10px;">View Errors
+                (${result.results.errors.length})</summary>
+            <div
+                style="max-height: 200px; overflow-y: auto; padding: 10px; background: rgba(0, 0, 0, 0.2); border-radius: 8px;">
+                ${result.results.errors.map(err => `
+                <div
+                    style="margin-bottom: 8px; padding: 8px; background: rgba(255, 255, 255, 0.05); border-radius: 4px;">
+                    <strong>Row ${err.row}:</strong> ${err.error}
+                    ${err.email ? `<br><small>Email: ${err.email}</small>` : ''}
+                </div>
+                `).join('')}
+            </div>
+        </details>
+        ` : ''}
+    </div>
+    `;
+    } else {
+    throw new Error(result.error || 'Import failed');
+    }
+    } catch (error) {
+    document.getElementById('importProgress').style.display = 'none';
+    document.getElementById('importResults').style.display = 'block';
+    document.getElementById('importResults').innerHTML = `
+    <div
+        style="padding: 20px; background: rgba(231, 76, 60, 0.1); border: 1px solid rgba(231, 76, 60, 0.3); border-radius: 12px;">
+        <h3 style="color: var(--danger); margin-bottom: 15px;">❌ Import Failed</h3>
+        <p>${error.message}</p>
+    </div>
+    `;
+    }
+    }
+
+    function downloadTemplate() {
+    window.location.href = 'http://localhost:3001/api/import/template';
+    }
+
+    // Drag and drop for CSV file
+    const dropZone = document.getElementById('csvDropZone');
+    if (dropZone) {
+    dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.style.borderColor = 'var(--primary)';
+    dropZone.style.background = 'rgba(102, 126, 234, 0.1)';
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+    dropZone.style.borderColor = 'var(--border-light)';
+    dropZone.style.background = 'var(--bg-surface)';
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.style.borderColor = 'var(--border-light)';
+    dropZone.style.background = 'var(--bg-surface)';
+    const file = e.dataTransfer.files[0];
+    if (file && file.name.endsWith('.csv')) {
+    document.getElementById('csvFileInput').files = e.dataTransfer.files;
+    document.getElementById('csvFileName').textContent = file.name;
+    } else {
+    alert('Please drop a CSV file');
+    }
+    });
+    }
+
+    document.getElementById('csvFileInput')?.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+    document.getElementById('csvFileName').textContent = file.name;
+    }
+    });
+
+    // Mobile responsiveness
+    if (window.innerWidth <= 768) { document.getElementById('sidebar').classList.add('collapsed');
+        document.getElementById('mainContent').classList.add('expanded'); } window.addEventListener('resize', ()=> {
+        if (window.innerWidth <= 768) { document.getElementById('sidebar').classList.add('collapsed');
+            document.getElementById('mainContent').classList.add('expanded'); } else {
+            document.getElementById('sidebar').classList.remove('collapsed');
+            document.getElementById('mainContent').classList.remove('expanded'); } }); </script>
+
+            <!-- CSV Import Modal -->
+            <div id="importModal"
+                style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+                <div
+                    style="background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-2xl); padding: var(--space-8); max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
+                        <h2 style="font-size: 1.5rem; font-weight: 700;">Import Users from CSV</h2>
+                        <button onclick="closeImportModal()"
+                            style="background: none; border: none; color: var(--text-secondary); font-size: 24px; cursor: pointer; width: 32px; height: 32px;">×</button>
+                    </div>
+
+                    <div style="margin-bottom: var(--space-6);">
+                        <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">Upload a CSV file with
+                            user data. Required columns: <strong>email, firstName, lastName</strong></p>
+                        <button onclick="downloadTemplate()" class="btn btn-outline btn-sm"
+                            style="margin-bottom: var(--space-4);">📥 Download Template</button>
+                    </div>
+
+                    <!-- Drop Zone -->
+                    <div id="csvDropZone"
+                        style="border: 2px dashed var(--border-light); border-radius: var(--radius-lg); padding: var(--space-8); text-align: center; margin-bottom: var(--space-6); background: var(--bg-surface); cursor: pointer; transition: all 0.3s;"
+                        onclick="document.getElementById('csvFileInput').click()">
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor"
+                            style="margin: 0 auto var(--space-4); opacity: 0.5;">
+                            <path
+                                d="M7 18V15M7 15V12M7 15H4M7 15H10M17 18V15M17 15V12M17 15H14M17 15H20M12 8V3M9 6L12 3L15 6"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <p style="font-weight: 600; margin-bottom: var(--space-2);">Drop CSV file here or click to
+                            browse</p>
+                        <p id="csvFileName" style="font-size: 0.875rem; color: var(--text-tertiary);"></p>
+                        <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+                    </div>
+
+                    <!-- Progress -->
+                    <div id="importProgress" style="display: none; margin-bottom: var(--space-6);">
+                        <div
+                            style="background: rgba(102, 126, 234, 0.1); border-radius: var(--radius-lg); padding: var(--space-4); text-align: center;">
+                            <div
+                                style="display: inline-block; width: 24px; height: 24px; border: 3px solid var(--primary); border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: var(--space-2);">
+                            </div>
+                            <p style="color: var(--primary); font-weight: 600;">Importing users...</p>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="importResults" style="display: none; margin-bottom: var(--space-6);"></div>
+
+                    <!-- Actions -->
+                    <div style="display: flex; gap: var(--space-3); justify-content: flex-end;">
+                        <button onclick="closeImportModal()" class="btn btn-outline">Cancel</button>
+                        <button onclick="handleCSVImport()" class="btn btn-primary">Import</button>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                @keyframes spin {
+                    to {
+                        transform: rotate(360deg);
+                    }
+                }
+            </style>
+
+            <script src="/assets/js/dashboard-utils.js" defer></script>
+</body>
+
+</html>
